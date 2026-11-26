@@ -15,11 +15,11 @@ for(const mode of ['table','takeaway']){
  dialog=null;created=0;nodes.clear();callbackCount=0;const t=mode==='table'?ticket():ticket('takeaway',null,1);board={admitted:t.items.length,tickets:[t]};
  const before=state.coins;
  context.openTicketService(t.id,{deliver:async()=>{callbackCount++;state.coins+=t.items.length*35;board.tickets=[];return {served:true}}});
- assert.equal(created,1);assert.ok(dialog.innerHTML.includes(mode==='table'?'service-dynamic-scene':'takeaway-service.png'));
+ assert.equal(created,1);assert.ok(dialog.innerHTML.includes(mode==='table'?'service-dynamic-scene':'door-exterior-clean.png'));
  context.openTicketService(t.id);assert.equal(created,1,'Double-open must reuse active delivery dialog');
  const first=dialog.querySelector('.service-reference-action').onclick();await dialog.querySelector('.service-reference-action').onclick();await first;
  assert.equal(callbackCount,1);assert.equal(state.coins,before+t.items.length*35);assert.equal(board.tickets.length,0);
- assert.ok(dialog.innerHTML.includes(mode==='table'?'service-dynamic-scene':'takeaway-service.png'));
+ assert.ok(dialog.innerHTML.includes(mode==='table'?'service-dynamic-scene':'door-exterior-clean.png'));
  await new Promise(r=>setTimeout(r,710));assert.ok(dialog.innerHTML.includes('Devam Et'));assert.equal(dialog.open,true);dialog.querySelector('.service-reference-action').onclick();assert.equal(dialog.open,false);
 }
 // Stale modal: a customer that left cannot receive service or grant a reward.

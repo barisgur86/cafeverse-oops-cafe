@@ -25,5 +25,6 @@
   const transform=mode==='takeaway'?'translate(235 1055) scale(2.75)':'translate(110 1090) scale(1.6)';
   return `<svg class="service-reference-outfit" viewBox="0 0 941 1672" aria-hidden="true" focusable="false"><g transform="${transform}">${outfitSvg(look)}</g></svg>`;
  }
- globalThis.CafeAppearance=Object.freeze({characterSvg,aprons:Object.freeze(aprons),ownedDecor,decorSvg,exteriorDecorHtml,locations,apronSvg,outfitSvg,serviceOutfitSvg});
+ function drinkSvg(r={},x=0,y=0,scale=1){r={color:'#ff99bb',icon:'🥤',...r};return `<g data-drink-art="true" transform="translate(${x} ${y}) scale(${scale})"><ellipse cy="4" rx="20" ry="6" fill="#8b3f6b33"/><path d="M-18-45h36l-5 46h-26z" fill="${r.color}" stroke="#fff7f8" stroke-width="3"/><ellipse cy="-45" rx="19" ry="7" fill="#fff1fc" stroke="#e86ab3" stroke-width="2"/><path d="M0-47q-20-4-8-12 16-8 8-15 23 13 7 22" fill="#fff3fc"/><path d="M9-48l8-30" stroke="#ee288f" stroke-width="5"/><text y="-14" text-anchor="middle" font-size="18">${r.icon}</text></g>`}
+ globalThis.CafeAppearance=Object.freeze({drinkSvg,characterSvg,aprons:Object.freeze(aprons),ownedDecor,decorSvg,exteriorDecorHtml,locations,apronSvg,outfitSvg,serviceOutfitSvg});
 })();
