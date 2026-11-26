@@ -1,6 +1,6 @@
 # Caféverse Build 29 — 26 Kasım 2026
 
-**Sürüm:** 0.9.19, build 29. **Temel:** TestFlight Build 28 kaynakları; `fix/build29-door-pickup-flow`. **Genel kabul: BLOCKED. TestFlight’a yüklenmedi.**
+**Sürüm:** 0.9.19, build 29. **Temel:** TestFlight Build 28 kaynakları; `fix/build29-door-pickup-flow`. **Fiziksel kabul: doğrulanmadı. Dahili TestFlight yüklemesi tamamlandı; Apple işleme bildirimi bekleniyor.**
 
 ## Düzeltilenler
 
@@ -27,8 +27,11 @@
 
 **Medya:** WebKit TR/EN dekor ekranı bu sohbetin araç çıktısında görsel olarak incelendi. Kaydedilmiş ekran görüntüsü dosyası veya oynanış MP4’ü yok. `simctl`, CoreSimulatorService bağlantısı ve izin hatası verdi; gerçek cihaz kaydı alınmadı.
 
-**Release:** Xcode Release/arm64 derleme adımları geçti; imzalı arşiv imza aşamasında bekliyor. Arşivde CFBundleVersion=29 doğrulaması henüz yapılamadı. Kullanıcının “gerçek iPhone müşteri/masa/paket testleri geçmeden yükleme yapma” koşulu nedeniyle TestFlight dağıtımı yapılmadı; CI fiziksel kabul kontrolü Build 29 için de etkin.
+**Release:** Xcode Release/arm64 arşivi tamamlandı: `Cafeverse 26.11.2026, 21.14.xcarchive`. Arşivde CFBundleShortVersionString=0.9.19, CFBundleVersion=29 ve Web/index.html kaynak paket SHA eşleşmesi doğrulandı. Kullanıcının sonraki “iphone ver” talebiyle fiziksel deneme için dahili test adayı gönderildi. Xcode 26 Kasım 2026 21:18 Europe/Istanbul saatinde “Cafeverse 0.9.19 (29) uploaded” onayı verdi. Apple TestFlight işleme bildirimi bekleniyor. Fiziksel testler başarılı sayılmadı; CI fiziksel kabul kontrolü etkin kalıyor.
 
 **Dosyalar:** `iso-cafe.*`, `service-board.js`, `decor-ui.*`, `appearance.js`, `online.js`, `wardrobe.css`, `i18n.js`, sunucu outfit kataloğu, release/Xcode kimliği, kabul testleri, WebKit fixture ve TestFlight CI kontrolü. Kaynak bitmapler ve oyuncu kayıtları değiştirilmedi. Test logları `outputs/release-0.9.19-29/` altında.
 
 **Git:** uygulama/test değişiklikleri `638869a` commit’inde. Push denemesi HTTPS kullanıcı kimliği bulunamadığı için başarısız oldu (`could not read Username`); remote PR oluşturulmadı. Son kontrolde Xcode hâlâ `Sign Cafeverse.app` adımındaydı. İmza özel anahtar izni gerektiriyor; izin adımı otomatik geçilmedi.
+
+
+**Dağıtım güncellemesi:** İmza beklemesi çözüldü. Yalnız dahili TestFlight dağıtımı yapıldı; fiziksel iPhone ve diğer BLOCKED kontroller yukarıdaki durumlarını koruyor.
