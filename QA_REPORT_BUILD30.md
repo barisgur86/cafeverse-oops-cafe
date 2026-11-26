@@ -25,3 +25,5 @@ Fiziksel iPhone: bu video önceki davranışı doğruluyor; Build 30 telefonda t
 Release PASS: Xcode arm64 Release arşivi 22:00’da tamamlandı. Arşiv Info.plist: 0.9.19 / CFBundleVersion=30; Web/index.html kaynak çıktısıyla SHA-256 eşleşiyor. Xcode TestFlight Internal Only yüklemesi 22:08’de başarıyla tamamlandı; Organizer Build Number 30 ve Uploaded durumunu gösterdi. Apple işleme/erişim onayı henüz bekleniyor.
 
 Kaynak commit: 98a176e. GitHub push BLOCKED: HTTPS kimlik doğrulaması yok; push/PR oluşturulmadı.
+
+Apple kullanılabilirlik doğrulaması: yükleme sonrası e-posta aramasında Build 30 bildirimi henüz yok. App Store Connect web oturumu login sayfasına yönleniyor; işleme/tester erişim durumu doğrulanamadı.
