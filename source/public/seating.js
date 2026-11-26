@@ -1,7 +1,7 @@
 /* Plan automatic seating without changing orders, ingredients, coins or XP. */
 (() => {
- function plan({board,tables,waiting,blocked=[],recipes,served=0,now,id,reserve=0,capacity=1,fullTables=false,takeaway=false,tableService=true,independentTakeaway=false}){
-  let remaining=Math.max(0,waiting-reserve),sequence=board.sequence||0,admitted=board.admitted||0;
+ function plan({board,tables,waiting,blocked=[],recipes,served=0,now,id,reserve=0,capacity=1,fullTables=false,takeaway=false,tableService=true,independentTakeaway=false,groups}){
+  let groupIndex=0,remaining=Math.max(0,waiting-reserve),sequence=board.sequence||0,admitted=board.admitted||0;
   const tickets=[...board.tickets],occupied=new Set([...blocked,...tickets.filter(t=>t.mode==='table').map(t=>t.table)]);
   if(!recipes.length||!remaining&&!independentTakeaway)return null;
   let pickupNext=board.pickupNext;let changed=false,packageAdmissions=board.packageAdmissions||0;
@@ -12,7 +12,7 @@
   for(let table=1;tableService&&table<=tables&&remaining>0;table++){
    if(occupied.has(table)||tickets.length>=capacity+tables)continue;
    if(fullTables&&remaining<4)break;
-   const count=Math.min(4,remaining);sequence++;
+   const count=Math.min(4,groups?.[groupIndex]??remaining);if(count>remaining)break;groupIndex++;sequence++;
    tickets.push({id:id(),number:sequence,mode:'table',table,enteredAt:now,items:Array.from({length:count},(_,i)=>({recipe:recipes[(served+admitted+i)%recipes.length],preparation:null,readyAt:0}))});
    admitted+=count;remaining-=count;occupied.add(table);
   }

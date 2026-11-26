@@ -58,7 +58,7 @@ function createOfflineCafe(storage,clock=()=>Date.now()){
     if(Object.values(s.serviceOrders).some(o=>['arriving','seated'].includes(o.status)&&o.mode===t.mode&&(t.mode==='takeaway'||o.table===t.table)))failure('Bu masanın başka siparişi var.',409);
     const used=s.serviceAdmitted??Math.max(0,(s._serviceBoard?.admitted||0)-(s._serviceBoard?.tickets||[]).reduce((n,o)=>n+(o.guestCount??o.items?.length??0),0));
     const packageAdmissions=Object.values(s.serviceOrders).filter(o=>o.mode==='takeaway').reduce((n,o)=>n+(o.guestCount||1),0);
-    if(t.mode==='table'&&Math.max(0,used-packageAdmissions)+guestCount>4+(s.attracted||0))failure('Masaya oturacak müşteri yok.',409);
+    if(t.mode==='table'&&Math.max(0,used-packageAdmissions)+guestCount>4+(s.attracted||0)-(s.tableArrivals||[]).filter(g=>g.arrivesAt>clock()).reduce((n,g)=>n+g.count,0))failure('Masaya oturacak müşteri yok.',409);
     const items=t.items.map((it,i)=>{if(it.preparation){const prep=s.preparations.find(p=>p.id===it.preparation);if(!prep||prep.status!=='ready'||prep.recipe!==it.recipe||prep.order_id&&prep.order_id!==t.id)failure('Eski sipariş hazırlığı eşleşmiyor.',409);prep.order_id=t.id;prep.customer_id=customers[i];}return {recipe:it.recipe,customer_id:customers[i]};});
     extra.order=s.serviceOrders[t.id]={id:t.id,mode:t.mode,table:t.table,customers,guestIds,guestCount,items,definition,status:t.items.some(it=>it.preparation)?'seated':'arriving',arrives_at:t.items.some(it=>it.preparation)?clock():clock()+2200};s.serviceAdmitted=used+guestCount;
    }
@@ -90,8 +90,18 @@ function createOfflineCafe(storage,clock=()=>Date.now()){
    const prep=s.preparations.find(p=>p.id===path.split('/')[3]);if(!prep)failure('Sipariş bulunamadı.',404);
    failure('Önce geçerli masa veya paket siparişini seç; tepsiyi birlikte teslim et.',409);
   }else if(path==='/api/calls/start'){
+   if(body.group===true){
+    if(clock()<s.nextCall)failure('Yeni masa grubu için 30 saniye bekle.',409);
+    const admitted=Math.max(0,(s.serviceAdmitted??s._serviceBoard?.admitted??0)-Object.values(s.serviceOrders||{}).filter(o=>o.mode==='takeaway').reduce((n,o)=>n+(o.guestCount||1),0));
+    if(Math.max(0,4+s.attracted-admitted)+3>12)failure('Kuyruk dolu',409);
+    const available=12-Math.max(0,4+s.attracted-admitted),count=available===3?3:3+(parseInt(rid.at(-1),16)%2);
+    const group={id:rid,count,start:4+s.attracted,started:clock(),arrivesAt:clock()+2600};
+    s.tableArrivals=[...(s.tableArrivals||[]).filter(g=>(g.start??0)+g.count>admitted),group];s.attracted+=group.count;s.nextCall=clock()+30000;
+    s.reputation=Math.min(100,s.reputation+4);extra.group=group;
+   }else{
    if(clock()<s.nextCall)failure('Yeniden çağırmak için biraz bekle.',409);
    let round=s.calls.find(c=>c.status==='active'&&clock()-c.started<120000);if(!round){round={id:rid,started:clock(),taps:0,hits:0,status:'active'};s.calls.push(round)}extra.round=round;
+   }
   }else if(/^\/api\/calls\/[^/]+\/tap$/.test(path)){
    const round=s.calls.find(c=>c.id===path.split('/')[3]);if(!round||round.status!=='active'||clock()-round.started>120000)failure('Çağrı turu sona erdi.',409);
    const value=(Math.sin((clock()-round.started)/480)+1)/2,hit=value>=.3&&value<=.7;round.taps++;round.hits+=hit?1:0;

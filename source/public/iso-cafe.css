@@ -124,3 +124,8 @@
 
 /* Continue the grounded balloon beckoning until the guest call completes. */
 .sim-balloon-rig[data-phase=calling] .tube-upper{animation:balloon-come .7s ease-in-out infinite}.sim-balloon-rig[data-phase=calling] .tube-arm,.sim-balloon-rig[data-phase=calling] .tube-arm i,.sim-balloon-rig[data-phase=calling] .tube-hair i{animation-play-state:running}
+
+/* Called table groups approach the entrance independently of pickup customers. */
+.sim-table-approach{position:absolute;left:10%;bottom:5%;width:32%;height:30%;display:flex;z-index:4;pointer-events:none;animation:door-approach 2.6s ease-out both;animation-delay:var(--group-delay,0ms)}
+.sim-table-approach svg{width:30%;height:100%;flex:0 0 30%;overflow:hidden}
+@media(prefers-reduced-motion:reduce){.sim-table-approach{animation:none}}
