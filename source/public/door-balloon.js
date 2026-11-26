@@ -11,7 +11,7 @@
     update({phase:'calling',pump:3});if(started){const result=await started;if(result.error)throw result.error;if(token!==generation)return false;await complete(()=>token===generation,wait,result.value);}else await complete(()=>token===generation,wait);finished=true;return token===generation;
    }finally{if(token===generation){active=false;update({phase:finished?'inflated':'paused',pump});}}
   }
-  return {run,cancel,get active(){return active}};
+  return {run,cancel,retry(){if(active)return Promise.resolve(false);pump=2;return run()},get active(){return active}};
  }
  globalThis.CafeDoorBalloon={create};
 })();

@@ -18,8 +18,17 @@ function createOfflineCafe(storage,clock=()=>Date.now()){
  const progress=()=>{const level=Math.min(10,1+Math.floor(s.served/3));return {xp:s.served*35,level,levelStart:(level-1)*105,nextXP:level===10?null:level*105,upgrades:s.bought,capacity:1+C.upgrades.filter(u=>s.bought.includes(u.id)).reduce((n,u)=>n+(u.capacity||0),0),catalog:C.upgrades,recipeLevels:C.recipeLevels}};
  const questCatalog=[{id:'first-three',kind:'cups',target:3,reward:50,to:'cafe'},{id:'table-one',kind:'table',target:1,reward:10,to:'cafe'},{id:'table-three',kind:'table',target:3,reward:15,to:'cafe',requires:'table-one'},{id:'pickup-one',kind:'takeaway',target:1,reward:10,to:'door'},{id:'pickup-three',kind:'takeaway',target:3,reward:15,to:'door',requires:'pickup-one'},{id:'discover-six',kind:'found',target:6,reward:10,to:'book'},{id:'discover-twelve',kind:'found',target:12,reward:15,to:'book',requires:'discover-six'},{id:'place-one',kind:'decor',target:1,reward:10,to:'decor'},{id:'place-three',kind:'decor',target:3,reward:15,to:'decor',requires:'place-one'}];
  const questProgress=q=>q.kind==='cups'?s.served:q.kind==='found'?new Set(s.found.filter(i=>integer(i,0,C.FORMULAS.length-1))).size:q.kind==='decor'?new Set((s.placedDecor||s.owned).filter(x=>x!=='plant')).size:Object.values(s.serviceOrders||{}).filter(o=>o.status==='served'&&o.mode===q.kind).length;
+ // Freeze the bounded legacy table baseline once; future presentation-board saves cannot grant admission.
+ function tableAdmission(){
+  const orders=Object.values(s.serviceOrders||{}),tableGuests=orders.filter(o=>o.mode==='table').reduce((n,o)=>n+(o.guestCount??o.items?.length??0),0);
+  if(Number.isSafeInteger(s.tableAdmitted))return Math.max(s.tableAdmitted,tableGuests);
+  const packages=orders.filter(o=>o.mode==='takeaway').reduce((n,o)=>n+(o.guestCount||1),0),board=s._serviceBoard;
+  return Math.max(tableGuests,Math.max(0,(s.serviceAdmitted||0)-packages),Math.min(4+s.attracted,Math.max(0,(board?.admitted||0)-Math.max(board?.packageAdmissions||0,packages))));
+ }
+ function tableArrivals(){return (s.tableArrivals||[]).filter(g=>g&&Number.isFinite(g.started)&&Number.isFinite(g.arrivesAt)&&Number.isInteger(g.count)&&g.count>=1&&g.count<=4).map(g=>({...g,arrivesAt:Math.min(g.arrivesAt,g.started+2600)}));}
+ function tableQueue(){const admitted=tableAdmission(),arrivals=tableArrivals(),reserved=arrivals.filter(g=>!['cancelled','failed'].includes(g.status)&&g.started<=clock()&&g.arrivesAt>clock()).reduce((n,g)=>n+g.count,0),total=Math.max(0,4+s.attracted-admitted);return {admitted,total,reserved:Math.min(total,reserved),count:Math.max(0,total-reserved),capacity:12,full:total+3>12,calling:Math.min(total,reserved)>0,last:s.lastTableCall||null};}
  function serviceSnapshot(){const active=new Set(Object.entries(s.serviceOrders||{}).filter(([,o])=>['arriving','seated'].includes(o.status)).map(([id])=>id)),ready=new Map();for(const p of s.preparations)if(p.status==='ready'&&active.has(p.order_id))ready.set(JSON.stringify([p.order_id,p.customer_id,p.recipe]),p);return Object.fromEntries(Object.entries(s.serviceOrders||{}).map(([id,o])=>[id,{...o,items:active.has(id)?o.items.map(it=>{const p=ready.get(JSON.stringify([id,it.customer_id,it.recipe]));return p?{...it,preparation:p.id,readyAt:p.ready_at*1000}:it}):o.items}]));}
- const snapshot=()=>structuredClone({...s,serviceOrders:serviceSnapshot(),questCatalog:questCatalog.map(q=>({...q,progress:questProgress(q),claimed:q.id==='first-three'?s.claimed:!!s.quests?.[q.id]})),progression:progress(),now:clock(),preparations:undefined,receipts:undefined,calls:undefined,history:undefined,bought:undefined});
+ const snapshot=()=>structuredClone({...s,tableQueue:tableQueue(),tableArrivals:tableArrivals(),serviceOrders:serviceSnapshot(),questCatalog:questCatalog.map(q=>({...q,progress:questProgress(q),claimed:q.id==='first-three'?s.claimed:!!s.quests?.[q.id]})),progression:progress(),now:clock(),preparations:undefined,receipts:undefined,calls:undefined,history:undefined,bought:undefined});
  const failure=(message,status=400)=>{throw Object.assign(Error(message),{status})};
  const integer=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max;
  const debit=cost=>{if(s.coins<cost)failure('Yeterli coin yok.',409);s.coins-=cost};
@@ -33,7 +42,7 @@ function createOfflineCafe(storage,clock=()=>Date.now()){
   const rid=body.request_id;if(typeof rid!=='string'||!/^[a-f0-9-]{36}$/i.test(rid))failure('Geçersiz işlem kimliği.');
   const fingerprint=JSON.stringify([path,Object.fromEntries(Object.entries(body).filter(([k])=>k!=='request_id').sort(([a],[b])=>a.localeCompare(b)))]);
   if(s.receipts[rid]){if(s.receipts[rid].fingerprint!==fingerprint)failure('İşlem kimliği başka bir işlem için kullanılmış.',409);return stateResult(s.receipts[rid].extra)}
-  let extra={};
+  let extra={};s.tableAdmitted=tableAdmission();
   if(path==='/api/ios-store-credit')failure('Satın alma sunucusu gerekli. Coin teslimi cihazda yapılamaz.',503);
   else if(path==='/api/tutorial/skip'){if(body.skip!==true)failure('Geçersiz eğitim işlemi.');if(s.tutorial?.eligible)s.tutorial.skipped=true;}
   else if(path==='/api/quests/claim'){const q=questCatalog.find(q=>q.id===body.quest);if(!q)failure('Görev bulunamadı.');s.quests??={};if(q.id==='first-three'?s.claimed:s.quests[q.id])extra.claimed=false;else {if(questProgress(q)<q.target||q.requires&&!s.quests[q.requires])failure('Görev henüz tamamlanmadı.',409);if(q.id==='first-three')s.claimed=true;else s.quests[q.id]=true;s.coins+=q.reward;extra.claimed=true;extra.reward=q.reward;}}
@@ -58,9 +67,9 @@ function createOfflineCafe(storage,clock=()=>Date.now()){
     if(Object.values(s.serviceOrders).some(o=>['arriving','seated'].includes(o.status)&&o.mode===t.mode&&(t.mode==='takeaway'||o.table===t.table)))failure('Bu masanın başka siparişi var.',409);
     const used=s.serviceAdmitted??Math.max(0,(s._serviceBoard?.admitted||0)-(s._serviceBoard?.tickets||[]).reduce((n,o)=>n+(o.guestCount??o.items?.length??0),0));
     const packageAdmissions=Object.values(s.serviceOrders).filter(o=>o.mode==='takeaway').reduce((n,o)=>n+(o.guestCount||1),0);
-    if(t.mode==='table'&&Math.max(0,used-packageAdmissions)+guestCount>4+(s.attracted||0)-(s.tableArrivals||[]).filter(g=>g.arrivesAt>clock()).reduce((n,g)=>n+g.count,0))failure('Masaya oturacak müşteri yok.',409);
+    if(t.mode==='table'&&tableAdmission()+guestCount>4+(s.attracted||0)-tableQueue().reserved)failure('Masaya oturacak müşteri yok.',409);
     const items=t.items.map((it,i)=>{if(it.preparation){const prep=s.preparations.find(p=>p.id===it.preparation);if(!prep||prep.status!=='ready'||prep.recipe!==it.recipe||prep.order_id&&prep.order_id!==t.id)failure('Eski sipariş hazırlığı eşleşmiyor.',409);prep.order_id=t.id;prep.customer_id=customers[i];}return {recipe:it.recipe,customer_id:customers[i]};});
-    extra.order=s.serviceOrders[t.id]={id:t.id,mode:t.mode,table:t.table,customers,guestIds,guestCount,items,definition,status:t.items.some(it=>it.preparation)?'seated':'arriving',arrives_at:t.items.some(it=>it.preparation)?clock():clock()+2200};s.serviceAdmitted=used+guestCount;
+    extra.order=s.serviceOrders[t.id]={id:t.id,mode:t.mode,table:t.table,customers,guestIds,guestCount,items,definition,status:t.items.some(it=>it.preparation)?'seated':'arriving',arrives_at:t.items.some(it=>it.preparation)?clock():clock()+2200};s.serviceAdmitted=used+guestCount;if(t.mode==='table')s.tableAdmitted+=guestCount;
    }
   }else if(path==='/api/service-orders/leave'){
    const o=s.serviceOrders?.[body.order_id];if(!o||!['arriving','seated'].includes(o.status))failure('Müşteri artık masada değil.',409);o.status='left';extra.order=o;
@@ -91,12 +100,12 @@ function createOfflineCafe(storage,clock=()=>Date.now()){
    failure('Önce geçerli masa veya paket siparişini seç; tepsiyi birlikte teslim et.',409);
   }else if(path==='/api/calls/start'){
    if(body.group===true){
-    if(clock()<s.nextCall)failure('Yeni masa grubu için 30 saniye bekle.',409);
-    const admitted=Math.max(0,(s.serviceAdmitted??s._serviceBoard?.admitted??0)-Object.values(s.serviceOrders||{}).filter(o=>o.mode==='takeaway').reduce((n,o)=>n+(o.guestCount||1),0));
+    const q=tableQueue(),admitted=q.admitted;
+    if(q.calling)failure('Misafirler geliyor…',409);
     if(Math.max(0,4+s.attracted-admitted)+3>12)failure('Kuyruk dolu',409);
     const available=12-Math.max(0,4+s.attracted-admitted),count=available===3?3:3+(parseInt(rid.at(-1),16)%2);
     const group={id:rid,count,start:4+s.attracted,started:clock(),arrivesAt:clock()+2600};
-    s.tableArrivals=[...(s.tableArrivals||[]).filter(g=>(g.start??0)+g.count>admitted),group];s.attracted+=group.count;s.nextCall=clock()+30000;
+    s.tableArrivals=[...(s.tableArrivals||[]).filter(g=>(g.start??0)+g.count>admitted),group];s.attracted+=group.count;s.nextCall=group.arrivesAt;s.lastTableCall=group;
     s.reputation=Math.min(100,s.reputation+4);extra.group=group;
    }else{
    if(clock()<s.nextCall)failure('Yeniden çağırmak için biraz bekle.',409);
@@ -105,7 +114,7 @@ function createOfflineCafe(storage,clock=()=>Date.now()){
   }else if(/^\/api\/calls\/[^/]+\/tap$/.test(path)){
    const round=s.calls.find(c=>c.id===path.split('/')[3]);if(!round||round.status!=='active'||clock()-round.started>120000)failure('Çağrı turu sona erdi.',409);
    const value=(Math.sin((clock()-round.started)/480)+1)/2,hit=value>=.3&&value<=.7;round.taps++;round.hits+=hit?1:0;
-   if(round.taps===3){round.status='finished';s.reputation=Math.min(100,s.reputation+4+round.hits*4);s.attracted+=1+round.hits;s.nextCall=clock()+60000}extra={round,hit};
+   if(round.taps===3){if(tableQueue().total+1+round.hits>12)failure('Kuyruk dolu',409);round.status='finished';s.reputation=Math.min(100,s.reputation+4+round.hits*4);s.attracted+=1+round.hits;s.nextCall=clock()+60000}extra={round,hit};
   }else failure('Bu işlem çevrimdışı testte kullanılamıyor.',404);
   s.version++;s.receipts[rid]={fingerprint,extra:structuredClone(extra)};persist();return stateResult(extra);
  }
