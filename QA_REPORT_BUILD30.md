@@ -22,4 +22,6 @@ PASS: tam `npm test` (çıkış 0); bölgesel tek yönlendirme ve auth/gövde/ki
 PASS: WebKit 375×667 gerçek oluşturulmuş uygulama kontrolü: BUILD30_BROWSER_PASS. Üç ürün hazırlama, üç ayrı masa ve art arda üç paket teslimi, 700 ms animasyon, çift dokunmada tek ödül ve TR/EN başlık alanları doğrulandı. Tam npm test kaydında 191 PASS satırı vardır.
 Fiziksel iPhone: bu video önceki davranışı doğruluyor; Build 30 telefonda test edilmedi. Apple Sandbox/ikinci cihaz ve gerçek performans sonrası ölçümü yapılmadı. Kullanıcı kayıtları ve ekonomik kurallar sıfırlanmadı.
 
-Release arşivi: Xcode Release arşivlemesi başlatıldı; imza aşamasında. TestFlight henüz yüklenmedi. Başarılı dağıtım görülmeden hazır ilan edilmeyecek.
+Release PASS: Xcode arm64 Release arşivi 22:00’da tamamlandı. Arşiv Info.plist: 0.9.19 / CFBundleVersion=30; Web/index.html kaynak çıktısıyla SHA-256 eşleşiyor. Xcode TestFlight Internal Only yüklemesi 22:08’de başarıyla tamamlandı; Organizer Build Number 30 ve Uploaded durumunu gösterdi. Apple işleme/erişim onayı henüz bekleniyor.
+
+Kaynak commit: 98a176e. GitHub push BLOCKED: HTTPS kimlik doğrulaması yok; push/PR oluşturulmadı.
