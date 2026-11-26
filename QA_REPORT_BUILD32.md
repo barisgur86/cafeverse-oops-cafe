@@ -20,7 +20,7 @@ Sunucu: cafe-secure-stage revizyon 28 ACTIVE. Yalnız paylaşılan oyun motoru g
 
 PASS: Chrome 375×667 gerçek oluşturulmuş oyun çıktısında TABLE_GROUP_BROWSER_PASS görüldü. Üç dolu masa korunurken ilk iki pompa sıfır çağrı, üçüncü pompa bir grup, hızlı çift dokunma koruması, girişe yürüyüş, 30 saniye sonrası ikinci grup ve ayrı otomatik paket müşterisi doğrulandı. Önceki başarısız fixture koşuları PASS sayılmadı.
 
-Fiziksel iPhone, ikinci cihaz ve Apple Sandbox: çalıştırılmadı. TestFlight Build 32: Xcode imzalı arm64 Release arşivi 23:04’te tamamlandı. Arşiv Info.plist 0.9.19 / CFBundleVersion=32; Web/index.html SHA-256 kaynak çıktısıyla eşleşiyor. Xcode TestFlight Internal Only yüklemesi 23:07’de başarıyla tamamlandı. Organizer Uploaded / Build Number 32 gösterdi. Apple işlenme ve tester erişimi onayı bekleniyor. Build 30 ayrı olarak daha önce yüklendi; bu yeni değişiklikleri içermez.
+Fiziksel iPhone, ikinci cihaz ve Apple Sandbox: çalıştırılmadı. TestFlight Build 32: Xcode imzalı arm64 Release arşivi 23:04’te tamamlandı. Arşiv Info.plist 0.9.19 / CFBundleVersion=32; Web/index.html SHA-256 kaynak çıktısıyla eşleşiyor. Xcode TestFlight Internal Only yüklemesi 23:07’de başarıyla tamamlandı. Organizer Uploaded / Build Number 32 gösterdi. Apple işlenme ve tester erişimi PASS: 26 Kasım 23:09:53 (İstanbul) tarihinde “Cafeverse OOPS Cafe 0.9.19 (32) for iOS is now available to test” bildirimi barisgur@gmail.com adresine ulaştı. Gmail kimliği: 1a2197a97c694090. Telefonda uygulamanın kurulduğu veya fiziksel kabul testleri yapıldığı iddia edilmez. Build 30 ayrı olarak daha önce yüklendi; bu yeni değişiklikleri içermez.
 
 Oynanış kaynak commit: 1afe071; tarayıcı kabul kaydı: 93bfdbd. Build 31 dağıtılmadı, Build 32 kullanılacak.
 
