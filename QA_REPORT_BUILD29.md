@@ -30,3 +30,5 @@
 **Release:** Xcode Release/arm64 derleme adımları geçti; imzalı arşiv imza aşamasında bekliyor. Arşivde CFBundleVersion=29 doğrulaması henüz yapılamadı. Kullanıcının “gerçek iPhone müşteri/masa/paket testleri geçmeden yükleme yapma” koşulu nedeniyle TestFlight dağıtımı yapılmadı; CI fiziksel kabul kontrolü Build 29 için de etkin.
 
 **Dosyalar:** `iso-cafe.*`, `service-board.js`, `decor-ui.*`, `appearance.js`, `online.js`, `wardrobe.css`, `i18n.js`, sunucu outfit kataloğu, release/Xcode kimliği, kabul testleri, WebKit fixture ve TestFlight CI kontrolü. Kaynak bitmapler ve oyuncu kayıtları değiştirilmedi. Test logları `outputs/release-0.9.19-29/` altında.
+
+**Git:** uygulama/test değişiklikleri `638869a` commit’inde. Push denemesi HTTPS kullanıcı kimliği bulunamadığı için başarısız oldu (`could not read Username`); remote PR oluşturulmadı. Son kontrolde Xcode hâlâ `Sign Cafeverse.app` adımındaydı. İmza özel anahtar izni gerektiriyor; izin adımı otomatik geçilmedi.
