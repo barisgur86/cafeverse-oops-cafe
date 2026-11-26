@@ -18,6 +18,8 @@ PASS: tam npm test, çıkış 0, 196 PASS satırı (/tmp/cafe-group-calls-final.
 
 Sunucu: cafe-secure-stage revizyon 28 ACTIVE. Yalnız paylaşılan oyun motoru güncellendi; diğer uzak dosyalar ve kimlik doğrulama korundu. /health 200 (ap-southeast-2), yetkisiz /api/me 401. Gerçek oyuncu verileri test için değiştirilmedi. Şema değişmedi.
 
-Tarayıcı 375×667 kabul kontrolü: son üç basışlı koşu sürüyor. Önceki koşunun 30 saniye bitişinde ekran güncellemesini erken kontrol eden fixture zamanlaması düzeltildi; başarısız koşu PASS sayılmadı.
+PASS: Chrome 375×667 gerçek oluşturulmuş oyun çıktısında TABLE_GROUP_BROWSER_PASS görüldü. Üç dolu masa korunurken ilk iki pompa sıfır çağrı, üçüncü pompa bir grup, hızlı çift dokunma koruması, girişe yürüyüş, 30 saniye sonrası ikinci grup ve ayrı otomatik paket müşterisi doğrulandı. Önceki başarısız fixture koşuları PASS sayılmadı.
 
-Fiziksel iPhone, ikinci cihaz ve Apple Sandbox: çalıştırılmadı. TestFlight Build 31: henüz yüklenmedi.
+Fiziksel iPhone, ikinci cihaz ve Apple Sandbox: çalıştırılmadı. TestFlight Build 31: henüz arşivlenmedi/yüklenmedi. Xcode UI erişimi cgWindowNotFound döndü. Build 30 ayrı olarak daha önce yüklendi; bu yeni değişiklikleri içermez.
+
+Kaynak commit: 1afe071.
