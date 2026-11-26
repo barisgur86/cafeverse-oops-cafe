@@ -23,3 +23,6 @@ dialog.service-reference:before{display:none}.service-reference-stage{position:r
 
 /* Melo accompanies the existing tray/bag instead of standing still during handoff. */
 .service-host-transfer{animation-duration:700ms;animation-timing-function:cubic-bezier(.2,.75,.3,1);animation-fill-mode:forwards;animation-iteration-count:1;transform-box:view-box;transform-origin:0 0;opacity:1}.table-host-transfer{animation-name:service-table-host}.takeaway-host-transfer{animation-name:service-pickup-host}@keyframes service-table-host{from{transform:translate(0,0)}to{transform:translate(235px,-265px)}}@keyframes service-pickup-host{from{transform:translate(0,0)}to{transform:translate(35px,15px)}}@media(prefers-reduced-motion:reduce){.service-host-transfer{animation:none}.table-host-transfer{transform:translate(235px,-265px)}.takeaway-host-transfer{transform:translate(35px,15px)}}
+
+/* Two-line localized order labels stay inside their own header pill. */
+.service-reference-wallet,.service-reference-gems{height:auto;min-height:34px;box-sizing:border-box;padding:3px 6px;line-height:1.15;font-size:clamp(12px,1.9vh,18px);text-align:center;overflow-wrap:anywhere}.service-reference-wallet{left:42%;width:26%}.service-reference-gems{left:70%;width:28%}

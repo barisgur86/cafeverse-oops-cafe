@@ -4,7 +4,7 @@
  if(!globalThis.CafeServerEnabled)return;
  const bridge=globalThis.webkit?.messageHandlers?.cafeGame,cache=globalThis.CafeCloudEngine;
  if(!bridge||!cache)throw Error('Güvenli oyun bağlantısı bulunamadı.');
- let revision=0,initialized=false,applying=false,sequence=Promise.resolve(),timer,boardDirty=false,boardChanges=0;
+ let revision=0,initialized=false,applying=false,sequence=Promise.resolve(),timer,boardFlush=null,boardDirty=false,boardChanges=0;
  const originalFetch=globalThis.fetch;
  const pendingKey='cafeverse-secure-requests:'+(globalThis.CafeAccountID||'device');
  let pending;try{pending=JSON.parse(localStorage.getItem(pendingKey)||'{}');}catch{pending={};}
@@ -60,14 +60,17 @@
   // A read must never wait behind the lost response it is trying to recover.
   return path==='/api/me'&&!options.body?execute():queue(execute);
  };
- async function flushBoard(){
-  if(!initialized||!boardDirty)return;
-  return queue(async()=>{
+ function flushBoard(){
+  if(boardFlush)return boardFlush;
+  if(!initialized||!boardDirty)return Promise.resolve();
+  clearTimeout(timer);
+  boardFlush=queue(async()=>{
+   if(!boardDirty)return;
    const code=typeof state!=='undefined'?state.cafeCode:null;if(!code)return;
    const raw=localStorage.getItem('cafe-service-board:'+code);if(!raw)return;
    const board=JSON.parse(raw),sent=boardChanges;await invoke('/api/board',{board,expectedRevision:revision});boardDirty=boardChanges!==sent;
    if(boardDirty){clearTimeout(timer);timer=setTimeout(()=>flushBoard().catch(()=>{}),1500);}
-  });
+  }).finally(()=>{boardFlush=null;});return boardFlush;
  }
  globalThis.addEventListener('cafeverse-board-save',()=>{if(applying)return;boardDirty=true;boardChanges++;clearTimeout(timer);timer=setTimeout(()=>flushBoard().catch(()=>{}),1500);});
  globalThis.addEventListener('online',()=>flushBoard().catch(()=>{}));

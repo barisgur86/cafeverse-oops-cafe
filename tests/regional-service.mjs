@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';import {forwardToDatabaseRegion} from '../source/server/secure/regional.mjs';
+const base='https://example.supabase.co';let calls=0,seen;
+const fetcher=async(url,options)=>{calls++;seen={url:String(url),...options};return Response.json({served:true},{headers:{'x-sb-edge-region':'ap-southeast-2'}})};
+const payload=JSON.stringify({order_id:'same-order',request_id:'same-request'}),req=()=>new Request(base+'/functions/v1/cafe-secure-stage/api/service-batches/serve',{method:'POST',headers:{authorization:'Bearer fixture','content-type':'application/json'},body:payload});
+const r=await forwardToDatabaseRegion(req(),{base,region:'eu-central-1',fetcher});assert.equal(r.status,200);assert.equal(r.headers.get('x-cafe-database-region'),'ap-southeast-2');assert.equal(seen.url,base+'/functions/v1/cafe-secure-stage/api/service-batches/serve');assert.equal(new TextDecoder().decode(seen.body),payload);assert.equal(seen.headers.get('authorization'),'Bearer fixture');assert.equal(seen.headers.get('x-region'),'ap-southeast-2');assert.equal(seen.redirect,'error');assert.equal(calls,1);
+for(const region of [undefined,'ap-southeast-2'])assert.equal(await forwardToDatabaseRegion(req(),{base,region,fetcher}),null);
+const loop=req();loop.headers.set('x-cafe-region-hop','1');assert.equal(await forwardToDatabaseRegion(loop,{base,region:'eu-central-1',fetcher}),null);
+await assert.rejects(forwardToDatabaseRegion(req(),{base:'http://attacker.invalid',region:'eu-central-1',fetcher}),/Invalid regional/);
+const failure=await forwardToDatabaseRegion(req(),{base,region:'eu-central-1',fetcher:async()=>{calls++;throw Error('lost response')}});assert.equal(failure.status,503);assert.equal(calls,2,'uncertain mutation must never be replayed or handled twice');
+assert.equal(await forwardToDatabaseRegion(new Request(base+'/health/apple-certificate'),{base,region:'eu-central-1',fetcher}),null);
+console.log('PASS regional routing: fixed same-service destination, original body/auth/order/request IDs, one forward, no replay, bounded failure, loop guard, native/local bypass.');

@@ -1,4 +1,5 @@
 import pg from 'pg';
+import {forwardToDatabaseRegion} from '../../../source/server/secure/regional.mjs';
 import crypto from 'node:crypto';
 import {Buffer} from 'node:buffer';
 import {EdgeCertificate} from '../../../source/server/secure/apple-edge-verifier.mjs';
@@ -34,6 +35,7 @@ const lifecycle=admin&&deletionKey?new AccountLifecycle(economy,new AccountProvi
 let appleCertificateProbe:Promise<unknown>|undefined;
 const app=handler(economy,supabaseAuthenticator(Deno.env.get('SUPABASE_URL')!,key),{lifecycle});
 Deno.serve(async(req:Request)=>{
+ const regional=await forwardToDatabaseRegion(req,{region:Deno.env.get('SB_REGION'),base:Deno.env.get('SUPABASE_URL')});if(regional)return regional;
  const url=new URL(req.url);url.pathname=url.pathname.replace(/^\/(?:functions\/v1\/)?cafe-secure-stage(?=\/|$)/,'')||'/';
  if(url.pathname==='/health/apple-certificate'&&req.method==='GET'){
   // Fixed public certificates only; accepts no receipt/account/key input.

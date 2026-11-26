@@ -47,7 +47,7 @@ function openTicketService(id,{deliver:customDeliver,check:customCheck,atDoor=fa
  }
  function detach(){if(closed)return;closed=true;clearTimeout(animationTimer);clearTimeout(recoveryTimer);document.removeEventListener?.('visibilitychange',resume);dialog.remove();}
  function close(){dialog.close();detach();render();}
- function displaySuccess(){clearTimeout(recoveryTimer);if(closed||!completion||!animationDone||(state.cafeCode||'')!==account)return;earned=completion.earned;delivered=true;sending=false;if(!t.deliveryCelebrated){t.deliveryCelebrated=true;render();celebrate();}draw();}
+ function displaySuccess(){clearTimeout(recoveryTimer);if(closed||!completion||!animationDone||(state.cafeCode||'')!==account)return;earned=completion.earned;delivered=true;sending=false;checking=false;if(!t.deliveryCelebrated){t.deliveryCelebrated=true;render();celebrate();}draw();}
  function resume(){if(!animationDone&&Date.now()>=animationUntil){animationDone=true;clearTimeout(animationTimer);if(completion)displaySuccess();else if(!closed)draw();}}
  async function deliver(){
   if(sending||checking||delivered)return;sending=true;statusMessage='';completion=null;animationDone=false;animationUntil=Date.now()+700;draw();
@@ -58,7 +58,7 @@ function openTicketService(id,{deliver:customDeliver,check:customCheck,atDoor=fa
    const operation=customDeliver?customDeliver(t):CafeService.deliver(t,{transact,getState:()=>state,account,currentAccount:()=>state.cafeCode||'',persist:saveBoard,readStatus:async()=>{const d=await api('/api/me');if((state.cafeCode||'')!==account)throw Error('Hesap değişti.');if(d.state&&typeof hydrate==='function')hydrate(d.state);return d;}});
    const accept=result=>{
     if(!result?.served||(state.cafeCode||'')!==account)throw Error('Servis tamamlanamadı.');
-    completion={earned:result.earned===null?null:result.earned??t.deliveryEarned??null};delivered=true;statusMessage='';
+    completion={earned:result.earned===null?null:result.earned??t.deliveryEarned??null};delivered=true;t.deliveryUncertain=false;t.deliveryConfirmed=true;t.deliveryRetryAllowed=false;t.deliveryReceipt=result.deliveryReceipt||result.state?.serviceOrders?.[t.id]?.deliveryReceipt||t.deliveryReceipt;statusMessage='';
     try{CafeService.acknowledge(t,serviceBoard());saveBoard();clearTicketPreparation();}catch{}
     displaySuccess();return result;
    };
@@ -73,9 +73,10 @@ function openTicketService(id,{deliver:customDeliver,check:customCheck,atDoor=fa
  async function checkStatus(){
   if(checking||sending||delivered||!animationDone)return;checking=true;animationDone=true;clearTimeout(animationTimer);statusMessage=text('Kayıtlı sipariş durumu kontrol ediliyor.','Checking the recorded order status.');draw();
   try{const result=await (customCheck?customCheck(t):CafeService.checkDelivery(t,{account,currentAccount:()=>state.cafeCode||'',persist:saveBoard,readStatus:async()=>{const d=await api('/api/me');if((state.cafeCode||'')!==account)throw Error('Hesap değişti.');if(d.state&&typeof hydrate==='function')hydrate(d.state);return d;}}));
+   if(delivered)return;
    if(result?.served){completion={earned:result.earned??null};delivered=true;statusMessage='';try{CafeService.acknowledge(t,serviceBoard());saveBoard();clearTicketPreparation()}catch{}displaySuccess();}
    else {if(result?.closed||result?.notReady){const board=serviceBoard();if(board.pendingDeliveries)delete board.pendingDeliveries[t.id];try{saveBoard()}catch{}}statusMessage=result?.closed?text('Bu sipariş kapanmış. Kafeye dönüp güncel siparişi seç.','This order is closed. Return to the café and select the current order.'):result?.notReady?text('Sipariş henüz hazır değil. Kafeye dönüp hazırlığı tamamla.','The order is not ready. Return to the café to finish preparing.'):result?.retryAllowed?text('Sipariş açık ve teslim edilmemiş. Aynı siparişi yeniden deneyebilirsin.','The order is still open and was not delivered. You can retry this same order.'):text('Sonuç henüz doğrulanamadı. Yeniden sipariş durumunu kontrol et.','The result is still unknown. Check order status again.');}
-  }catch(e){t.deliveryUncertain=true;statusMessage=english()?text('', 'Order status is unavailable. Check again when connected.'):e.message;}finally{checking=false;if(!closed)draw();}
+  }catch(e){if(!delivered){t.deliveryUncertain=true;statusMessage=english()?text('', 'Order status is unavailable. Check again when connected.'):e.message;}}finally{checking=false;if(!closed)draw();}
  }
  dialog.addEventListener('cancel',detach);dialog.addEventListener('close',detach);
  document.addEventListener?.('visibilitychange',resume);
