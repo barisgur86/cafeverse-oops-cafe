@@ -24,7 +24,7 @@ for(const mode of ['table','takeaway']){
 }
 // Stale modal: a customer that left cannot receive service or grant a reward.
 dialog=null;nodes.clear();created=0;const stale=ticket();board={tickets:[stale]};const before=state.coins;
-context.openTicketService(stale.id,{deliver:async()=>{throw Error('Should never deliver stale order')}});board.tickets=[];await dialog.querySelector('.service-reference-action').onclick();assert.equal(state.coins,before);assert.ok(dialog.innerHTML.includes('artık masada değil'));
+context.openTicketService(stale.id,{deliver:async()=>{throw Error('Should never deliver stale order')}});board.tickets=[];await dialog.querySelector('.service-reference-action').onclick();assert.equal(state.coins,before);await new Promise(r=>setTimeout(r,710));assert.ok(dialog.innerHTML.includes('artık masada değil'));
 // A committed reward stays committed even if the presentation cache cannot save.
 dialog=null;nodes.clear();const cached=ticket();board={tickets:[cached]};let cacheWrites=0;context.saveBoard=()=>{if(++cacheWrites>1)throw Error('local cache full')};const cacheBefore=state.coins;
 context.openTicketService(cached.id,{deliver:async()=>{state.coins+=140;board.tickets=[];return {served:true}}});await dialog.querySelector('.service-reference-action').onclick();assert.equal(state.coins,cacheBefore+140);await new Promise(r=>setTimeout(r,710));assert.ok(dialog.innerHTML.includes('Devam Et'));context.saveBoard=()=>{};

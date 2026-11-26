@@ -121,3 +121,6 @@
 
 /* Pickup: Melo stays inside the doorway; only the customer waits outdoors. */
 .sim-door.pickup-active .sim-door-melo{left:49%;width:22%;bottom:40%;z-index:2}.sim-door.pickup-active .sim-package-guest{left:70%;bottom:5%;width:18%}
+
+/* Continue the grounded balloon beckoning until the guest call completes. */
+.sim-balloon-rig[data-phase=calling] .tube-upper{animation:balloon-come .7s ease-in-out infinite}.sim-balloon-rig[data-phase=calling] .tube-arm,.sim-balloon-rig[data-phase=calling] .tube-arm i,.sim-balloon-rig[data-phase=calling] .tube-hair i{animation-play-state:running}

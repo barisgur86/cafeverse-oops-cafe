@@ -33,7 +33,7 @@ function openTicketService(id,{deliver:customDeliver,check:customCheck,atDoor=fa
  function draw(){
   const handoff=dialog.querySelector('.service-handoff');
   // Status changes must not detach a running CSS animation (especially in WebKit).
-  if(handoff?.isConnected&&!animationDone){const status=dialog.querySelector('.service-reference-status');if(status)status.textContent=statusMessage;const action=dialog.querySelector('.service-reference-action');if(action)action.disabled=true;return;}
+  if(handoff&&!animationDone){const status=dialog.querySelector('.service-reference-status');if(status)status.textContent=statusMessage;const action=dialog.querySelector('.service-reference-action');if(action)action.disabled=true;return;}
   const table=t.mode==='table',asset=table?(delivered?'table-service-done.png':'table-service-ready.png'):'takeaway-service.png';
   const model=CafeService.presentation(t,state.serviceOrders?.[t.id]);
   const cups=model.orderedItems.map((item,i)=>`<g data-service-item="${item.index}" transform="translate(${300+i*90} 750)"><text text-anchor="middle" font-size="60">${safe(recipes[item.recipe].icon||'🥤')}</text></g>`).join('');

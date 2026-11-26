@@ -1,1 +1,14 @@
 .decor-item{display:flex;flex-direction:column;align-items:stretch;text-align:center;padding:12px!important}.decor-item img{width:100%;height:110px;object-fit:contain}.decor-item h3{margin:8px 0}.decor-item p{font-size:14px}.decor-item button{min-height:42px;margin-top:8px;font-weight:800}.decor-preview-bar{position:fixed;left:10px;right:10px;bottom:max(12px,env(safe-area-inset-bottom));z-index:40;border:3px solid #ffdf75;border-radius:22px;background:#fff0fa;padding:14px;display:flex;flex-wrap:wrap;gap:8px;color:#602451}.decor-preview-bar strong,.decor-preview-bar span{width:100%}.decor-preview-bar button{min-height:44px;flex:1;border-radius:13px}.cafe-exterior-sign{position:absolute;left:40%;top:18%;width:42%;height:auto;pointer-events:none;filter:drop-shadow(0 3px 3px #681b62aa);z-index:2}.sim-owned-decor{filter:drop-shadow(0 2px 2px #5f245566)}.decor-ghost{filter:drop-shadow(0 0 6px #ffe066)!important}.decor-new .decor-halo{animation:decor-placed 2.2s ease-out 1}.cafe-exterior-sign.decor-new{animation:decor-placed 2.2s ease-out 1}@keyframes decor-placed{0%,35%,65%{filter:drop-shadow(0 0 12px #ffe066);opacity:.6}20%,50%,100%{filter:none;opacity:1}}@media(prefers-reduced-motion:reduce){.decor-new,.decor-new *{animation:none!important}}
+
+/* Four equally sized cards fit between the screen title, pager and dock. */
+.screen-app[data-screen=decor] #left{overflow:hidden;display:flex;flex-direction:column;padding:8px}
+.screen-app[data-screen=decor] .decor-catalog{flex:1;min-height:0;display:flex;flex-direction:column;gap:4px}
+.screen-app[data-screen=decor] .decor-catalog>h2{font-size:clamp(16px,2.5vh,23px);margin:0}
+.screen-app[data-screen=decor] .decor-catalog>.collection{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:6px}
+.screen-app[data-screen=decor] .decor-item{min-height:0;padding:5px!important;gap:2px;overflow:hidden}
+.screen-app[data-screen=decor] .decor-item .decor-art-button{flex:1;min-height:44px;width:100%;padding:0;margin:0;background:transparent;overflow:hidden}
+.screen-app[data-screen=decor] .decor-art-button img{height:100%;max-height:100%;width:100%;object-fit:contain;display:block}
+.screen-app[data-screen=decor] .decor-item h3{font-size:clamp(11px,1.7vh,15px);line-height:1.15;margin:0;min-height:2.3em;display:grid;place-items:center}
+.screen-app[data-screen=decor] .decor-item strong{font-size:12px;line-height:1.2}
+.screen-app[data-screen=decor] .decor-item [data-decor-place]{flex:none;min-height:36px;margin:0;padding:4px;font-size:12px}
+.screen-app[data-screen=decor] [data-decor-weekly]{min-height:32px;padding:3px;font-size:12px}

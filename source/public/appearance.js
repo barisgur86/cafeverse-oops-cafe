@@ -1,6 +1,6 @@
 /* Shared cosmetic rendering. Stable IDs match the saved wardrobe and decor catalog. */
 (() => {
- const aprons={
+ const aprons={pastrycream:{color:'#fff0cb',icon:'🧁'},forestleaf:{color:'#518858',icon:'🌿'},cosmicnavy:{color:'#31345e',icon:'🚀'},pastrycheck:{color:'#ed9cae',icon:'🍰'},
   pink:{color:'#f7c1d8',icon:'☕'},mint:{color:'#a1e9ce',icon:'☕'},blue:{color:'#9fd4fa',icon:'☕'},galaxy:{color:'#ad86d0',icon:'✦'},lemon:{color:'#ffe68b',icon:'🍋'},berryapron:{color:'#f7a5be',icon:'🍓'},cocoaapron:{color:'#b87e5c',icon:'🍫'},rainbowapron:{color:'#e6accf',icon:'🌈'},
   cloudapron:{color:'#94deec',icon:'☁️'},moonapron:{color:'#a79be9',icon:'🌙'},roseapron:{color:'#ed82b7',icon:'🌹'},royalapron:{color:'#b76bc0',icon:'👑'}
  };
@@ -11,12 +11,14 @@
  function exteriorDecorHtml(state,{previewId}={}){return ownedDecor(state,{previewId}).includes('cafesign')?`<img class="cafe-exterior-sign ${previewId==='cafesign'?'decor-ghost':''} ${globalThis.CafeDecorHighlight?.id==='cafesign'?'decor-new':''}" data-decor="cafesign" src="/assets/decor-cafesign.svg" alt="Caféverse"/>`:'';}
  function characterSvg(character=0,{x=-83,y=-163,width=166,height=170}={}){const n=Number.isInteger(character)&&character>=0&&character<6?character:0,box=n<2?`${n*868} 0 868 897`:`${[0,0,337,487,638,789][n]} 850 135 140`;return `<svg data-player-character="${n}" x="${x}" y="${y}" width="${width}" height="${height}" viewBox="${box}" preserveAspectRatio="xMidYMid meet" overflow="hidden"><image href="/assets/${n<2?'characters.png':'screen-2.png'}" width="${n<2?1737:941}" height="${n<2?897:1672}"/></svg>`;}
  function apronSvg(look){const id=look?.apron,a=aprons[id];if(!a||id==='pink')return '';return `<g class="sim-apron" data-apron="${id}" pointer-events="none"><path d="M-26-55Q8-47 42-56L40-22Q9-6-28-25Z" fill="${a.color}" stroke="#fff1df" stroke-width="2"/><path d="M-22-50Q9-43 37-51" fill="none" stroke="#ffffff88" stroke-width="3"/><text x="7" y="-27" font-size="20" text-anchor="middle">${a.icon}</text></g>`;}
- const heads={chef:'',crown:'👑',headphones:'🎧',beret:'',bow:'🎀',flowerhat:'🌸',wizard:'🎩',cap:'🧢'};
- const faces={none:'',glasses:'🕶️',heartglasses:'💗',roundglasses:'👓',starface:'⭐',monocle:'🧐',blush:'🌷',sparkle:'✨'};
+ const heads={pastrytoque:'',forestcap:'',cosmicvisor:'',pastrybow:'',chef:'',crown:'👑',headphones:'🎧',beret:'',bow:'🎀',flowerhat:'🌸',wizard:'🎩',cap:'🧢'};
+ const faces={pastryspoon:'',forestbrooch:'',cosmicbadge:'',forestscarf:'',none:'',glasses:'🕶️',heartglasses:'💗',roundglasses:'👓',starface:'⭐',monocle:'🧐',blush:'🌷',sparkle:'✨'};
  function outfitSvg(look={}){
   const head=Object.hasOwn(heads,look?.head)?look.head:'chef',face=Object.hasOwn(faces,look?.face)?look.face:'none',apron=Object.hasOwn(aprons,look?.apron)?look.apron:'pink';
-  const hat=head==='beret'?'<path d="M-35-128Q-42-158 6-155Q40-156 37-133Z" fill="#ad86d0" stroke="#814b9f" stroke-width="3"/><path d="M3-155v-7" stroke="#814b9f" stroke-width="5"/>':heads[head]?`<text x="0" y="-126" text-anchor="middle" font-size="43">${heads[head]}</text>`:'';
-  const accessory=faces[face]?`<text x="0" y="-74" text-anchor="middle" font-size="38">${faces[face]}</text>`:'';
+  const specialHats={pastrytoque:'<path d="M-34-134v-15q-16-24 7-28q8-19 25-9q20-10 28 10q23 7 9 27v15Z" fill="#fff4dc" stroke="#dc89a7" stroke-width="3"/><path d="M-34-140h69v10h-69Z" fill="#e789aa"/><circle cx="0" cy="-154" r="7" fill="#f9c24b"/>',forestcap:'<path d="M-42-133Q-28-177 26-156L42-133Z" fill="#548b54" stroke="#294d34" stroke-width="3"/><path d="M-3-143Q-8-168 21-166Q22-144-3-143Z" fill="#bbdb78"/><path d="M-45-133h85" stroke="#e0c77a" stroke-width="7"/>',cosmicvisor:'<path d="M-43-141Q-5-170 40-145L36-128Q0-144-37-126Z" fill="#573c95" stroke="#b7eafa" stroke-width="4"/><path d="M-28-141Q0-153 26-141" fill="none" stroke="#4fe5e7" stroke-width="7"/><circle cx="35" cy="-147" r="7" fill="#ffc75c"/>',pastrybow:'<path d="M-7-145Q-45-179-40-136Q-23-126-7-145ZM7-145Q45-179 40-136Q23-126 7-145Z" fill="#ef78ac" stroke="#ffe8bb" stroke-width="3"/><circle cy="-145" r="9" fill="#ffd970"/>'};
+  const hat=specialHats[head]|| (head==='beret'?'<path d="M-35-128Q-42-158 6-155Q40-156 37-133Z" fill="#ad86d0" stroke="#814b9f" stroke-width="3"/><path d="M3-155v-7" stroke="#814b9f" stroke-width="5"/>':heads[head]?`<text x="0" y="-126" text-anchor="middle" font-size="43">${heads[head]}</text>`:'');
+  const badges={pastryspoon:'<ellipse cx="40" cy="-48" rx="6" ry="11" fill="#f5cc59" stroke="#986c23" stroke-width="2"/><path d="M40-37v25" stroke="#e8b647" stroke-width="6"/>',forestbrooch:'<path d="M-35-35q15-24 29 0Z" fill="#e87b83" stroke="#fff0d7" stroke-width="2"/><path d="M-24-35h8v12h-8Z" fill="#ffe4ad"/><circle cx="-25" cy="-41" r="3" fill="white"/>',cosmicbadge:'<circle cx="-25" cy="-35" r="15" fill="#46417d" stroke="#8fe9f1" stroke-width="3"/><path d="m-25-47 4 8 9 1-7 6 2 9-8-4-8 4 2-9-7-6 9-1Z" fill="#ffe078"/>',forestscarf:'<path d="M-36-59Q0-44 37-60L31-46Q0-30-31-44Z" fill="#edbd5b" stroke="#916634" stroke-width="2"/><path d="m20-47 10 32-18-3-3-27Z" fill="#d67b4c"/>'};
+  const accessory=badges[face]|| (faces[face]?`<text x="0" y="-74" text-anchor="middle" font-size="38">${faces[face]}</text>`:'');
   return `<g class="sim-outfit" data-head="${head}" data-face="${face}" data-apron="${apron}" pointer-events="none">${apronSvg({apron})}${accessory}${hat}</g>`;
  }
  function serviceOutfitSvg(look,mode){
@@ -26,5 +28,8 @@
   return `<svg class="service-reference-outfit" viewBox="0 0 941 1672" aria-hidden="true" focusable="false"><g transform="${transform}">${outfitSvg(look)}</g></svg>`;
  }
  function drinkSvg(r={},x=0,y=0,scale=1){r={color:'#ff99bb',icon:'🥤',...r};return `<g data-drink-art="true" transform="translate(${x} ${y}) scale(${scale})"><ellipse cy="4" rx="20" ry="6" fill="#8b3f6b33"/><path d="M-18-45h36l-5 46h-26z" fill="${r.color}" stroke="#fff7f8" stroke-width="3"/><ellipse cy="-45" rx="19" ry="7" fill="#fff1fc" stroke="#e86ab3" stroke-width="2"/><path d="M0-47q-20-4-8-12 16-8 8-15 23 13 7 22" fill="#fff3fc"/><path d="M9-48l8-30" stroke="#ee288f" stroke-width="5"/><text y="-14" text-anchor="middle" font-size="18">${r.icon}</text></g>`}
- globalThis.CafeAppearance=Object.freeze({drinkSvg,characterSvg,aprons:Object.freeze(aprons),ownedDecor,decorSvg,exteriorDecorHtml,locations,apronSvg,outfitSvg,serviceOutfitSvg});
+ const themedSlots={head:['pastrytoque','forestcap','cosmicvisor','pastrybow'],apron:['pastrycream','forestleaf','cosmicnavy','pastrycheck'],face:['pastryspoon','forestbrooch','cosmicbadge','forestscarf']};
+ const isThemedLook=look=>Object.entries(themedSlots).some(([slot,ids])=>ids.includes(look?.[slot]));
+ const themedOutfitSvg=look=>outfitSvg(Object.fromEntries(Object.entries(themedSlots).map(([slot,ids])=>[slot,ids.includes(look?.[slot])?look[slot]:({head:'chef',face:'none',apron:'pink'})[slot]])));
+ globalThis.CafeAppearance=Object.freeze({themedSlots,isThemedLook,themedOutfitSvg,drinkSvg,characterSvg,aprons:Object.freeze(aprons),ownedDecor,decorSvg,exteriorDecorHtml,locations,apronSvg,outfitSvg,serviceOutfitSvg});
 })();
