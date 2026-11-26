@@ -24,3 +24,5 @@ Implementation commit 27d6e2e. Xcode Release archive succeeded at 04:39 Istanbul
 Files: iso-cafe.js, appearance.js, service-board.js/.css, shared-appearance/service-restore assertions, build27-motion test and disposable build27-browser-local harness; central build metadata and npm test list. No backend deployment required.
 
 Git push remains blocked by missing CLI HTTPS credentials; no PR or merge is claimed. No native Swift/server economic logic changed.
+
+Subsequently confirmed Apple tester availability: 2026-11-26 04:48:57 Europe/Istanbul. Gmail message 1a2158aa5afa7069, subject Cafeverse OOPS Cafe 0.9.19 (27) for iOS is now available to test. Distribution is no longer blocked; physical appearance confirmation remains separate.

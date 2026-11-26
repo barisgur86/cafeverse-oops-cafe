@@ -115,3 +115,9 @@
 
 .sim-balloon-rig .tube-dancer{transform:scale(.85);transform-origin:50% 100%;right:14px}.sim-balloon-rig .tube-dancer.tube-mint{left:-8px;right:auto}.sim-balloon-rig>.floor-pump[data-pump=pink]{right:20px}
 @media(orientation:portrait) and (max-height:740px){.sim-door-controls:has([data-package-state]){height:38%;padding-top:8px;gap:4px}.sim-door-art:has(.sim-package-guest) .sim-package-guest{bottom:18%}.sim-door-art:has(.sim-package-guest) .sim-balloon-rig{bottom:23%}}
+
+/* One sprite frame per actual guest: never paint the other three atlas characters. */
+.sim-door-queue svg,.sim-package-guest svg{overflow:hidden}.sim-package-guest small,.sim-package-next small{position:absolute;bottom:100%;left:-25%;width:150%;box-sizing:border-box;line-height:1.2;font-size:9px;overflow-wrap:anywhere}.sim-door-controls [data-package-state]{max-height:3.6em;overflow:auto;line-height:1.2}
+
+/* Pickup: Melo stays inside the doorway; only the customer waits outdoors. */
+.sim-door.pickup-active .sim-door-melo{left:49%;width:22%;bottom:40%;z-index:2}.sim-door.pickup-active .sim-package-guest{left:70%;bottom:5%;width:18%}
