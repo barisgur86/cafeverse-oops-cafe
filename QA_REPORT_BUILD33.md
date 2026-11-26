@@ -24,4 +24,6 @@ PASS: tam npm test, çıkış 0, 204 PASS satırı; /tmp/cafe-build33-tests.log.
 
 PASS: Chrome 375×667, BUILD33_BROWSER_PASS: üç masa doluyken aktif ve sıradaki iki paket görseli, üç yeni masa çağrısı, kuyruk doldurma, masa boşaltıp kuyrukta yer açma, düğmenin yeniden etkinleşmesi, en fazla üç kapı düğmesi doğrulandı. Gerçek iPhone’da iki paket müşterisiyle üç çağrı, kuyruk doldurma/boşaltma ve eşzamanlı paket teslimi: BLOCKED / bu oturumda fiziksel telefon kontrolü yok. Yeni cihaz ekran kaydı üretilmedi.
 
-Sunucu PASS: cafe-secure-stage revizyon 29 ACTIVE; yalnız paylaşılan motor güncellendi, diğer uzak dosyalar ve auth korundu. İmzalı iOS arşivi ve TestFlight: henüz yapılmadı.
+Sunucu PASS: cafe-secure-stage revizyon 29 ACTIVE; yalnız paylaşılan motor güncellendi, diğer uzak dosyalar ve auth korundu. Sunucu sağlık doğrulaması PASS: /health 200, bölge ap-southeast-2; yetkisiz /api/me 401. Xcode Release arşivlemesi 23:25’te başladı; CodeSign aşaması sürüyor. TestFlight henüz yüklenmedi.
+
+Kaynak commit a281058. GitHub push BLOCKED: HTTPS oturumu yok (Device not configured); PR/push yapılmadı.
