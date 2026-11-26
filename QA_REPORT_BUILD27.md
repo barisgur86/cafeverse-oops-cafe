@@ -19,6 +19,8 @@ Browser QA is disposable/local and is not a physical iPhone test. Initial browse
 
 ## Delivery
 
-Archive, strict signature / archived Info.plist and TestFlight availability will be recorded after verification. Physical iPhone appearance and actual player confirmation remain unverified. Build 26's prior real-device/Sandbox/two-device limitations are not certified by this animation repair.
+Implementation commit 27d6e2e. Xcode Release archive succeeded at 04:39 Istanbul; archived Info.plist confirms 0.9.19 / 27, strict deep codesign verification passed and archived HTML SHA-256 matches the final tested bundle. TestFlight Internal Only distribution is currently waiting at Signing Cafeverse.app. The pipeline log ends at the codesign invocation; no upload success or tester availability is claimed. The macOS SecurityAgent UI is blocked by automatic computer-use safety, so a pending key-access prompt cannot be inspected or completed by the agent. User was asked to approve it if present. Physical iPhone appearance and actual player confirmation remain unverified. Build 26's prior real-device/Sandbox/two-device limitations are not certified by this animation repair.
 
 Files: iso-cafe.js, appearance.js, service-board.js/.css, shared-appearance/service-restore assertions, build27-motion test and disposable build27-browser-local harness; central build metadata and npm test list. No backend deployment required.
+
+Git push remains blocked by missing CLI HTTPS credentials; no PR or merge is claimed. No native Swift/server economic logic changed.
