@@ -21,17 +21,19 @@ Masa teslim sonucu yaklaşık 94–98. saniyelerde 8056→8196 (+140); paket tes
 Odak PASS: tek dokunuşla üç vuruş ve bir istek; 20 hızlı tekrar; grup varır varmaz ikinci çağrı; eski sönmenin yeni çağrıyı iptal etmemesi; gönderim öncesi sahne çıkışı; Build 33 hata/aynı-kimlik/kuyruk regresyonları.
 PASS: tam npm test, çıkış 0, 206 PASS satırı (/tmp/cafe-build34-tests.log). Son eklenen tam-metinden İngilizce çeviri regresyonu ayrıca node tests/i18n.mjs ile geçti.
 PASS: Chrome 375×667, BUILD34_BROWSER_PASS. Üç tek-dokunuş çağrısı, hızlı tekrar, üç dolu masa, iki paket müşteri görseli, kuyruk dolması, yer açılınca yeniden çağrı ve en fazla üç kapı düğmesi doğrulandı. Fiziksel iPhone Build 34: yapılmadı. Yeni fiziksel ekran kaydı üretilmedi.
-Arşiv / TestFlight Build 34: henüz yapılmadı.
+Arşiv / TestFlight Build 34: aşağıdaki son Release sonucuna bakın.
 
 ## Kullanıcının ek tepsi talebi
 
 Kullanıcı servisin manuel kalmasını seçti. Yeni hazırlanan ürün `trayPlaced=false` ile taşınırken tepside çoğaltılmaz; Melo tepsi noktasına ulaştıktan sonra işaretlenir ve kaydedilir. Aynı masanın tepsisi 0→1→2→3 artar, diğer masa/paket ürünleri karışmaz. Son ürün fiziksel olarak bırakılmadan servis hazır sayılmaz. Eski kayıtlardaki işaretsiz hazır ürünler geriye uyumlu kabul edilir; yarım taşınmış ürün tekrar hazırlama ücreti alınmadan makineden tepsiye taşınır. Hazırlıkta seçili masa değişirse çalışma tepsisi korunur; iş bitince seçili masanın tepsisine döner. Servis sadece oyuncunun Servis et düğmesiyle başlar.
 
-PASS: tests/order-tray.mjs; per-order 0→1→2→3, elde/tepside aynı anda kopya yok, eski hazır sipariş uyumluluğu, yarım taşıma kurtarma, başka masayı ayırma, otomatik servis yok, manuel çift dokunmada tek teslim. PASS: tepsi değişikliği sonrası tam npm test çıkış 0, 209 PASS satırı (/tmp/cafe-build34-final-tests.log). Son seçili/çalışılan masa önbelleği düzeltmesi birim testiyle ayrıca doğrulandı; kaynaklar iOS paketi için yeniden oluşturuluyor.
+PASS: tests/order-tray.mjs; per-order 0→1→2→3, elde/tepside aynı anda kopya yok, eski hazır sipariş uyumluluğu, yarım taşıma kurtarma, başka masayı ayırma, otomatik servis yok, manuel çift dokunmada tek teslim. PASS: tepsi değişikliği sonrası tam npm test çıkış 0, 209 PASS satırı (/tmp/cafe-build34-final-tests.log). Son seçili/çalışılan masa önbelleği düzeltmesi birim testiyle ayrıca doğrulandı; kaynaklar iOS paketi için yeniden oluşturuldu.
 
 Son paket PASS: npm run build çıkış 0. Hazırlama tepsisi Chrome 375×667 üzerinde ORDER_TRAY_BROWSER_PASS: üç farklı tarif 0→1→2→3 birikti; elde taşınan ürün tepside çoğalmadı; tüm hazırlık boyunca served değişmedi; modalı açmak teslim etmedi; manuel hızlı çift dokunma üç ürüne tek +105 coin teslimi verdi. Sentetik hesap, fiziksel iPhone veya canlı ödeme testi değildir.
 
-Kaynak commitleri: a3b91ad (tek dokunuş), 17e3598 (sipariş tepsisi). Xcode Release arşivi başlatıldı; TestFlight henüz yüklenmedi.
+Kaynak commitleri: a3b91ad (tek dokunuş), 17e3598 (sipariş tepsisi). Xcode Release arşivi ve TestFlight yüklemesi aşağıdaki son Release sonucunda doğrulandı.
 
 Release PASS: 27 Kasım 04:56 Xcode arm64 Release arşivi tamamlandı. Arşiv Info.plist 0.9.19 / CFBundleVersion=34; Web/index.html SHA-256 son oluşturulan paketle eşleşiyor ve son iso-cafe.js kaynağı pakette tam olarak bulunuyor. TestFlight Internal Only yüklemesi 05:00’da başarıyla tamamlandı; Organizer Build Number 34 gösterdi. Apple tester erişimi/mail onayı bekleniyor.
 GitHub push BLOCKED: HTTPS oturumu yok (Device not configured); PR/push yapılmış gibi raporlanmadı.
+
+TestFlight erişimi PASS: Apple maili 27 Kasım 2026 05:02:10 İstanbul saatinde alındı: “Cafeverse OOPS Cafe 0.9.19 (34) for iOS is now available to test.” Gmail ID: 1a21abd1da7d0cb1. Fiziksel iPhone Build 34 oynanışı henüz doğrulanmadı.
