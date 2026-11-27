@@ -21,7 +21,7 @@
  function destination(t,locations){if(!valid(t))throw Error('Geçersiz müşteri konumu.');if(t.mode==='takeaway')return [1050,350];const point=locations[t.table-1];if(!Array.isArray(point)||point.length!==2||!point.every(Number.isFinite))throw Error('Masa konumu bulunamadı.');return [...point];}
  function deliveryPoint(t,locations){const point=destination(t,locations);return t.mode==='takeaway'?[960,300]:[point[0]-130,point[1]+70];}
  function customers(t){return valid(t)?t.items.map((_,i)=>t.id+':'+i):[];}
- function stage(t,now=Date.now(),order){if(!valid(t)||['served','left','cancelled','canceled'].includes(order?.status))return 'empty';if(now<arrival(t,order))return 'arriving';if(t.items.every(i=>typeof i.preparation==='string'&&Number.isFinite(i.readyAt)&&i.readyAt<=now))return 'ready';return t.items.some(i=>i.preparation)?'preparing':'ordered';}
+ function stage(t,now=Date.now(),order){if(!valid(t)||['served','left','cancelled','canceled'].includes(order?.status))return 'empty';if(now<arrival(t,order))return 'arriving';if(t.items.every(i=>typeof i.preparation==='string'&&Number.isFinite(i.readyAt)&&i.readyAt<=now&&i.trayPlaced!==false))return 'ready';return t.items.some(i=>i.preparation)?'preparing':'ordered';}
  function view(board,{attracted=0,serviceOrders={},tableArrivals=[],tableQueue}={},now=Date.now()){
   const tickets=board.tickets.filter(t=>valid(t)&&stage(t,now,serviceOrders[t.id])!=='empty');
   const tables=tickets.filter(t=>t.mode==='table'),packages=tickets.filter(t=>t.mode==='takeaway');

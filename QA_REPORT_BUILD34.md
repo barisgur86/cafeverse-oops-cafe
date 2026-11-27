@@ -22,3 +22,9 @@ Odak PASS: tek dokunuşla üç vuruş ve bir istek; 20 hızlı tekrar; grup var�
 PASS: tam npm test, çıkış 0, 206 PASS satırı (/tmp/cafe-build34-tests.log). Son eklenen tam-metinden İngilizce çeviri regresyonu ayrıca node tests/i18n.mjs ile geçti.
 PASS: Chrome 375×667, BUILD34_BROWSER_PASS. Üç tek-dokunuş çağrısı, hızlı tekrar, üç dolu masa, iki paket müşteri görseli, kuyruk dolması, yer açılınca yeniden çağrı ve en fazla üç kapı düğmesi doğrulandı. Fiziksel iPhone Build 34: yapılmadı. Yeni fiziksel ekran kaydı üretilmedi.
 Arşiv / TestFlight Build 34: henüz yapılmadı.
+
+## Kullanıcının ek tepsi talebi
+
+Kullanıcı servisin manuel kalmasını seçti. Yeni hazırlanan ürün `trayPlaced=false` ile taşınırken tepside çoğaltılmaz; Melo tepsi noktasına ulaştıktan sonra işaretlenir ve kaydedilir. Aynı masanın tepsisi 0→1→2→3 artar, diğer masa/paket ürünleri karışmaz. Son ürün fiziksel olarak bırakılmadan servis hazır sayılmaz. Eski kayıtlardaki işaretsiz hazır ürünler geriye uyumlu kabul edilir; yarım taşınmış ürün tekrar hazırlama ücreti alınmadan makineden tepsiye taşınır. Hazırlıkta seçili masa değişirse çalışma tepsisi korunur; iş bitince seçili masanın tepsisine döner. Servis sadece oyuncunun Servis et düğmesiyle başlar.
+
+PASS: tests/order-tray.mjs; per-order 0→1→2→3, elde/tepside aynı anda kopya yok, eski hazır sipariş uyumluluğu, yarım taşıma kurtarma, başka masayı ayırma, otomatik servis yok, manuel çift dokunmada tek teslim. PASS: tepsi değişikliği sonrası tam npm test çıkış 0, 209 PASS satırı (/tmp/cafe-build34-final-tests.log). Son seçili/çalışılan masa önbelleği düzeltmesi birim testiyle ayrıca doğrulandı; kaynaklar iOS paketi için yeniden oluşturuluyor.
