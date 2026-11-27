@@ -7,6 +7,8 @@
 
  'Apple ile bağlanıyor…':'Connecting to Apple…','Coinler eklendi. Apple işlemi arka planda tamamlanacak.':'Coins added. The Apple transaction will finish in the background.',
  'Coinler eklendi · Apple işlemi kapanıyor':'Coins added · finishing the Apple transaction','İşlem durumu kontrol edilmeli':'Transaction status needs checking',
+ 'Hazır içeceği servis et':'Serve the prepared drink','Önce masadan veya paket tezgâhından müşteri siparişi seç.':'First choose a customer order from a table or the pickup counter.',
+ 'Satın alma Apple onay ekranında tamamlanır. Coinler hesabındaki kafeye eklenir.':"Complete your purchase on Apple's confirmation screen. Coins are added to the cafe on your account.",
  'koltuk dolu':'seats occupied','masa dolu':'tables occupied','aktif sipariş':'active orders','aktif':'active','Bekleyen:':'Waiting:','Hazırlanan:':'Preparing:','Teslimata hazır:':'Ready for pickup:',
  'Satın alma ilk oyun hesabında bekliyor. O hesapla yeniden giriş yap.':'The purchase is waiting on the original game account. Sign in to that account again.',
  'Ödeme Apple onayı bekliyor. Henüz coin eklenmedi.':'Payment is awaiting Apple approval. No coins have been added yet.',
