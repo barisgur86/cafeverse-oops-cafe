@@ -1,6 +1,6 @@
 /* First account cutover: preserve both copies and explicitly disclose the loaded source. */
 (() => {
- const t=(a,b)=>globalThis.CafeI18n?.language==='en'?b:a;
+ const t=(a,b)=>globalThis.CafeI18n?.text?.(a,b)??(globalThis.CafeI18n?.language==='en'?b:a);
  function summary(s={}){return {served:Number(s.served||0),xp:Number(s.served||0)*35,level:Math.min(10,1+Math.floor(Number(s.served||0)/3)),coins:Number(s.coins||0),recipes:new Set(s.found||[]).size,upgrades:(s.bought||s.progression?.upgrades||[]).length};}
  function meaningful(s){return !!s&&(s.served>0||(s.found||[]).length>0||(s.bought||[]).length>0||(s.owned||[]).length>1||Object.values(s.quests||{}).some(Boolean)||s.claimed||Object.keys(s.storePurchases||{}).length>0);}
  let flight=null;

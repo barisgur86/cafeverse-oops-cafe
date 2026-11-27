@@ -1,7 +1,7 @@
 /* Server-authoritative market and auction screens. */
 (() => {
  const panel=document.createElement('dialog');panel.className='market-dialog';panel.setAttribute('data-no-i18n','');document.body.append(panel);
- const en=()=>globalThis.CafeI18n?.language==='en',t=(a,b)=>en()?b:a,esc=s=>safe(s);
+ const en=()=>globalThis.CafeI18n?.language==='en',t=(a,b)=>globalThis.CafeI18n?.text?.(a,b)??(en()?b:a),esc=s=>safe(s);
  const views={market:['Pazar','Marketplace'],create:['İlan oluştur','Create listing'],auctions:['Açık artırma','Auctions'],createAuction:['Artırma oluştur','Create auction'],mine:['İlanlarım','My listings'],bids:['Tekliflerim','My bids'],history:['İşlem geçmişi','History'],wallet:['Cüzdan','Wallet'],notifications:['Bildirimler','Notifications']};
  let view='market',page=0,data={},rows=[],active=null,busy=false,error='',query={q:'',category:'',rarity:'',sort:'newest'},poll;
  const title=key=>t(...views[key]);

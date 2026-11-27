@@ -2,7 +2,7 @@
    Missing eligibility in an older save never starts an upgrade-time tutorial. */
 (() => {
  const key=s=>'cafeverse-tutorial-skip:'+(s.cafeCode||s.code||'device');
- const tr=(a,b)=>globalThis.CafeI18n?.language==='en'?b:a;
+ const tr=(a,b)=>globalThis.CafeI18n?.text?.(a,b)??(globalThis.CafeI18n?.language==='en'?b:a);
  function eligible(s){try{return s.tutorial?.eligible===true&&!s.tutorial.skipped&&!localStorage.getItem(key(s));}catch{return false;}}
  function hint(s,t,{delivered=false,modal=false,door=false}={}){
   if(!eligible(s)||!t)return null;

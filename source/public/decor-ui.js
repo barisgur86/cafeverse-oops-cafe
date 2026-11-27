@@ -1,7 +1,7 @@
 /* Preview and place real artwork at the exact gameplay anchor; preview never writes a save. */
 (() => {
  const base=[['plant','Yeşil Dost','Green Friend',0],['flower','Çiçek Vazosu','Flower Vase',60],['cat','Uykucu Kedi','Sleepy Cat',100],['mushroom','Masal Mantarı','Fairytale Mushroom',150],['piranha','Pirana','Piranha',110],['pineapple','Canlı Ananas','Happy Pineapple',120],['sadcupcake','Mutsuz Cupcake','Sad Cupcake',95],['cherryjelly','Vişneli Jöle','Cherry Jelly',85],['bluechick','Mavi Civciv','Blue Chick',100],['cafesign','Kafe Tabelası','Café Sign',180]];
- const text=(tr,en)=>globalThis.CafeI18n?.language==='en'?en:tr,num=n=>Number(n).toLocaleString(globalThis.CafeI18n?.language==='en'?'en-US':'tr-TR');
+ const text=(tr,en)=>globalThis.CafeI18n?.text?.(tr,en)??(globalThis.CafeI18n?.language==='en'?en:tr),num=n=>Number(n).toLocaleString(globalThis.CafeI18n?.language==='en'?'en-US':'tr-TR');
  let busy=false,toolbar=null;
  const placed=id=>(state.owned||[]).includes(id)&&(state.placedDecor||state.owned||[]).includes(id);
  function catalog(){return [...base.map(([id,name,en,cost])=>({id,name,en,cost:globalThis.CafeTestCatalog?.decor?.[id]??cost})),...(globalThis.CafeWeeklySets||[]).flatMap(set=>set.items.filter(i=>i.kind==='decor'&&(Date.now()>=set.release||(state.owned||[]).includes(i.id))).map(i=>({...i,en:globalThis.CafeI18n?.translate?.(i.name,'en')||i.name,rarity:set.rarity})))];}

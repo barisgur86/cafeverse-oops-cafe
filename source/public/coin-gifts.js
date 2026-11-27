@@ -7,7 +7,7 @@ const giftStoreKey=()=> 'cafeverse.pending-gift:'+giftIdentity();
 function clearGiftAttempt(){coinGiftAttempt=null;try{globalThis.localStorage?.removeItem(giftStoreKey())}catch{}}
 function giftAccount(){const account=giftIdentity();if(coinGiftAccount===account)return;coinGiftAccount=account;coinGiftRows=[];coinGiftDraft={code:'',amount:''};coinGiftTarget=null;coinGiftAttempt=null;coinGiftConfirm=false;coinGiftNotice='';try{const r=JSON.parse(globalThis.localStorage?.getItem(giftStoreKey())||'null');if(r&&/^[a-f0-9-]{36}$/i.test(r.id)&&/^[A-F0-9]{10}$/.test(r.code)&&Number.isSafeInteger(r.amount)&&r.amount>0){coinGiftAttempt=r.id;coinGiftDraft={code:r.code,amount:String(r.amount)};coinGiftTarget={code:r.code,name:r.name};coinGiftConfirm=true;coinGiftNotice='';}}catch{}}
 const giftError=e=>globalThis.CafeI18n?.translate?.(e.message)||e.message;
-const giftText=(tr,en)=>globalThis.CafeI18n?.language==='en'?en:tr;
+const giftText=(tr,en)=>globalThis.CafeI18n?.text?.(tr,en)??(globalThis.CafeI18n?.language==='en'?en:tr);
 async function refreshCoinGifts(paint=true){
  giftAccount();const account=giftIdentity();
  if(!globalThis.CafeServerEnabled||globalThis.CafeFeatures?.coinGifts!==true)return;
