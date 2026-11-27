@@ -32,3 +32,6 @@ PASS: tests/order-tray.mjs; per-order 0→1→2→3, elde/tepside aynı anda kop
 Son paket PASS: npm run build çıkış 0. Hazırlama tepsisi Chrome 375×667 üzerinde ORDER_TRAY_BROWSER_PASS: üç farklı tarif 0→1→2→3 birikti; elde taşınan ürün tepside çoğalmadı; tüm hazırlık boyunca served değişmedi; modalı açmak teslim etmedi; manuel hızlı çift dokunma üç ürüne tek +105 coin teslimi verdi. Sentetik hesap, fiziksel iPhone veya canlı ödeme testi değildir.
 
 Kaynak commitleri: a3b91ad (tek dokunuş), 17e3598 (sipariş tepsisi). Xcode Release arşivi başlatıldı; TestFlight henüz yüklenmedi.
+
+Release PASS: 27 Kasım 04:56 Xcode arm64 Release arşivi tamamlandı. Arşiv Info.plist 0.9.19 / CFBundleVersion=34; Web/index.html SHA-256 son oluşturulan paketle eşleşiyor ve son iso-cafe.js kaynağı pakette tam olarak bulunuyor. TestFlight Internal Only yüklemesi 05:00’da başarıyla tamamlandı; Organizer Build Number 34 gösterdi. Apple tester erişimi/mail onayı bekleniyor.
+GitHub push BLOCKED: HTTPS oturumu yok (Device not configured); PR/push yapılmış gibi raporlanmadı.
