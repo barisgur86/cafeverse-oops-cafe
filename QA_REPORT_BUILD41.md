@@ -11,3 +11,7 @@ NOT RUN: fiziksel iPhone oynanışı, Xcode arşivi ve TestFlight41 yüklemesi. 
 
 PASS: npm test exit0, 214 PASS satırı; git diff --check. Eski 3/4-only çağrı beklentileri yeni 1–4 kuralına güncellendi; eşzamanlı çağrı, kuyruk kapasitesi ve idempotency kontrolleri korundu.
 PASS: Supabase cafe-secure-stage revision31 ACTIVE. Revision30 canlı kaynaklarından yalnızca engine.generated.mjs içinde dört satır değiştirildi; yeniden indirilen 16 dosyanın tamamı beklenen içerikle eşit. /health200, oturumsuz /api/me401. Mevcut kimlik doğrulama korundu, migration gerekmedi ve canlı oyuncu verisi test amacıyla değiştirilmedi.
+
+Release: 29 Kasım23:48 arşivi oluşturuldu. Info.plist0.9.19/41; arşiv Web/index.html test edilmiş iOS/App/Web/index.html ile byte eşit ve guestAvatars içeriyor. Xcode App Store Connect yüklemesi başlatıldı; Apple sonucu henüz doğrulanmadı.
+
+Upload PASS: Xcode “Cafeverse 0.9.19 (41) uploaded” / “App upload complete” doğrulandı. Apple işleme ve test erişimi kontrol ediliyor.
