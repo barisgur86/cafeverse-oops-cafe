@@ -18,3 +18,5 @@ PASS: Xcode Release arşivi oluşturuldu: `/Users/barisgur/Library/Developer/Xco
 WAITING: Xcode TestFlight Internal Only dağıtımı Signing Cafeverse.app aşamasında. Dağıtım pipeline logu codesign çağrısında bekliyor; henüz upload success yok. Kullanıcıya macOS özel anahtar onayı soruldu. Apple tester erişimi ve mail doğrulanmadı.
 
 Release PASS: 29 Kasım 2026 17:47 İstanbul: Xcode “Cafeverse 0.9.19 (35) uploaded” gösterdi; Organizer Uploaded ve Build Number 35 doğrulandı. Önceki imza bekleme durumu çözüldü. Apple test erişimi maili bekleniyor.
+
+TestFlight erişimi PASS: Apple “Cafeverse OOPS Cafe 0.9.19 (35) for iOS is now available to test.” maili 29 Kasım 2026 17:49:44 İstanbul saatinde alındı. Gmail ID 1a227c891c4ea0b3. Build 35 iOS test erişimi doğrulandı; fiziksel cihaz oynanış testi yapılmadı.
