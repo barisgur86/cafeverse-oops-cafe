@@ -26,7 +26,7 @@ function createOfflineCafe(storage,clock=()=>Date.now()){
   return Math.max(tableGuests,Math.max(0,(s.serviceAdmitted||0)-packages),Math.min(4+s.attracted,Math.max(0,(board?.admitted||0)-Math.max(board?.packageAdmissions||0,packages))));
  }
  function tableArrivals(){return (s.tableArrivals||[]).filter(g=>g&&Number.isFinite(g.started)&&Number.isFinite(g.arrivesAt)&&Number.isInteger(g.count)&&g.count>=1&&g.count<=4).map(g=>({...g,arrivesAt:Math.min(g.arrivesAt,g.started+2600)}));}
- function tableQueue(){const admitted=tableAdmission(),arrivals=tableArrivals(),reserved=arrivals.filter(g=>!['cancelled','failed'].includes(g.status)&&g.started<=clock()&&g.arrivesAt>clock()).reduce((n,g)=>n+g.count,0),total=Math.max(0,4+s.attracted-admitted);return {admitted,total,reserved:Math.min(total,reserved),count:Math.max(0,total-reserved),capacity:12,full:total+3>12,calling:Math.min(total,reserved)>0,last:s.lastTableCall||null};}
+ function tableQueue(){const admitted=tableAdmission(),arrivals=tableArrivals(),reserved=arrivals.filter(g=>!['cancelled','failed'].includes(g.status)&&g.started<=clock()&&g.arrivesAt>clock()).reduce((n,g)=>n+g.count,0),total=Math.max(0,4+s.attracted-admitted);return {admitted,total,reserved:Math.min(total,reserved),count:Math.max(0,total-reserved),capacity:12,full:total>=12,calling:Math.min(total,reserved)>0,last:s.lastTableCall||null};}
  function serviceSnapshot(){const active=new Set(Object.entries(s.serviceOrders||{}).filter(([,o])=>['arriving','seated'].includes(o.status)).map(([id])=>id)),ready=new Map();for(const p of s.preparations)if(p.status==='ready'&&active.has(p.order_id))ready.set(JSON.stringify([p.order_id,p.customer_id,p.recipe]),p);return Object.fromEntries(Object.entries(s.serviceOrders||{}).map(([id,o])=>[id,{...o,items:active.has(id)?o.items.map(it=>{const p=ready.get(JSON.stringify([id,it.customer_id,it.recipe]));return p?{...it,preparation:p.id,readyAt:p.ready_at*1000}:it}):o.items}]));}
  const snapshot=()=>structuredClone({...s,tableQueue:tableQueue(),tableArrivals:tableArrivals(),serviceOrders:serviceSnapshot(),questCatalog:questCatalog.map(q=>({...q,progress:questProgress(q),claimed:q.id==='first-three'?s.claimed:!!s.quests?.[q.id]})),progression:progress(),now:clock(),preparations:undefined,receipts:undefined,calls:undefined,history:undefined,bought:undefined});
  const failure=(message,status=400)=>{throw Object.assign(Error(message),{status})};
@@ -69,7 +69,7 @@ function createOfflineCafe(storage,clock=()=>Date.now()){
     const packageAdmissions=Object.values(s.serviceOrders).filter(o=>o.mode==='takeaway').reduce((n,o)=>n+(o.guestCount||1),0);
     if(t.mode==='table'&&tableAdmission()+guestCount>4+(s.attracted||0)-tableQueue().reserved)failure('Masaya oturacak müşteri yok.',409);
     const items=t.items.map((it,i)=>{if(it.preparation){const prep=s.preparations.find(p=>p.id===it.preparation);if(!prep||prep.status!=='ready'||prep.recipe!==it.recipe||prep.order_id&&prep.order_id!==t.id)failure('Eski sipariş hazırlığı eşleşmiyor.',409);prep.order_id=t.id;prep.customer_id=customers[i];}return {recipe:it.recipe,customer_id:customers[i]};});
-    extra.order=s.serviceOrders[t.id]={id:t.id,mode:t.mode,table:t.table,customers,guestIds,guestCount,items,definition,status:t.items.some(it=>it.preparation)?'seated':'arriving',arrives_at:t.items.some(it=>it.preparation)?clock():clock()+2200};s.serviceAdmitted=used+guestCount;if(t.mode==='table')s.tableAdmitted+=guestCount;
+    extra.order=s.serviceOrders[t.id]={id:t.id,mode:t.mode,table:t.table,customers,guestIds,guestCount,guestAvatars:Array.from({length:guestCount},(_,i)=>(t.mode==='table'?tableAdmission()+i:i)%4),items,definition,status:t.items.some(it=>it.preparation)?'seated':'arriving',arrives_at:t.items.some(it=>it.preparation)?clock():clock()+2200};s.serviceAdmitted=used+guestCount;if(t.mode==='table')s.tableAdmitted+=guestCount;
    }
   }else if(path==='/api/service-orders/leave'){
    const o=s.serviceOrders?.[body.order_id];if(!o||!['arriving','seated'].includes(o.status))failure('Müşteri artık masada değil.',409);o.status='left';extra.order=o;
@@ -102,8 +102,8 @@ function createOfflineCafe(storage,clock=()=>Date.now()){
    if(body.group===true){
     const q=tableQueue(),admitted=q.admitted;
     if(q.calling)failure('Misafirler geliyor…',409);
-    if(Math.max(0,4+s.attracted-admitted)+3>12)failure('Kuyruk dolu',409);
-    const available=12-Math.max(0,4+s.attracted-admitted),count=available===3?3:3+(parseInt(rid.at(-1),16)%2);
+    if(Math.max(0,4+s.attracted-admitted)>=12)failure('Kuyruk dolu',409);
+    const available=12-Math.max(0,4+s.attracted-admitted),seed=parseInt(rid.at(-1),16),count=Math.min(available,1+(((Number.isFinite(seed)?seed:0)+2)%4));
     const group={id:rid,count,start:4+s.attracted,started:clock(),arrivesAt:clock()+2600};
     s.tableArrivals=[...(s.tableArrivals||[]).filter(g=>(g.start??0)+g.count>admitted),group];s.attracted+=group.count;s.nextCall=group.arrivesAt;s.lastTableCall=group;
     s.reputation=Math.min(100,s.reputation+4);extra.group=group;
