@@ -9,3 +9,5 @@ PASS: gerçek oluşturulan uygulama, yerel sahte hesap, Chrome iframe 390×763 v
 Release arşivi ve harici dağıtım henüz yapılmadı. Build36 aynı dil düzeltmesiyle harici yüklendi; Build37 ek ekran düzeltmelerini içerir.
 
 Release PASS: /Users/barisgur/Library/Developer/Xcode/Archives/2026-11-29/Cafeverse 29.11.2026, 18.34.xcarchive; Info.plist 0.9.19 / 37, Web SHA256 eşit. Xcode App Store Connect yüklemesi “Cafeverse 0.9.19 (37) uploaded” ile tamamlandı. App Store Connect Processing doğrulandı; harici grup / beta review henüz bekleniyor. Production yayını yapılmadı.
+
+Harici dağıtım SUBMITTED: 0.9.19 (37), Kubra Test grubuna eklendi (2 testçi); Automatically notify testers açık. App Store Connect grup satırı Waiting for Review doğrulandı. Apple onayı henüz alınmadı; harici test erişimi henüz doğrulanmadı. Onur testçi kaydı iPhone14 / iOS26.6.1 üzerinde eski 0.3.1 sürümünü kurmuş gösteriyordu; iPhone14 ekran şikayeti güncel sürüm üzerinde fiziksel olarak yeniden üretilmiş sayılmaz.
