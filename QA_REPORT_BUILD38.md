@@ -1,0 +1,13 @@
+# Build 38 — İçecek ve eşya sunumu
+
+Marketing 0.9.19, hazırlanan build 38. Mevcut tarif indeksleri, formülleri, fiyatları, envanter ve bakiyeler korunur.
+
+Tarif malzemelerine göre buz, katman, krema, çilek, çikolata, yıldız süslemesi ve sıcak tarif buharı ortak drinkSvg üzerinden tepsi/taşıma/masa servisinde gösterilir. Tekrarlanan bardaklarda çakışan SVG kimliği yok; metin kaçışlanır ve renk doğrulanır.
+
+Sadece sahip olunan ve yerleştirilmiş dekorlar mevcut anchor transformları korunarak iç grupta sallanır, nefes alır, jel hareketi/sıçrama/ışık geçişi yapar. Önizleme hayaletleri hareketsizdir. Aksesuar vurgusu hafif saydamlık animasyonuyla çalışır; kıyafetin yerleşimi değişmez. Yeni zamanlayıcı, bitmap veya oyun ekonomisi değişikliği yok. Reduced motion yeni animasyonları kapatır; scene-paused mevcut animasyon duraklatma kuralını korur.
+
+PASS: npm test exit0, 212 PASS satırı. Malzemeye göre sunum, enjeksiyon/kimlik tekrarı, satın alınmamış ve yerleştirilmemiş dekor ayrımı, anchor ve save değişmezliği yeni regresyonlarla doğrulandı. Son boş aksesuar optimizasyonundan sonra appearance-regression ayrıca PASS.
+PASS: tarayıcı görsel önizlemesi; altı tarif sunumu ve 13 yerleştirilmiş dekor. Computed animationName/rotate/scale değerleri gerçek CSS hareketini doğruladı.
+
+Önizleme: outputs/drinks-items-preview.html (kendi görsellerini içeren bağımsız HTML).
+NOT RUN: fiziksel iPhone, Xcode arşivi, Build38 TestFlight yüklemesi. Build37 önceki ekran düzeltmesiyle harici beta incelemesinde.
