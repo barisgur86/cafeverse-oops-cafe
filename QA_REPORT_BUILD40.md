@@ -12,3 +12,5 @@ Sunucu PASS: cafe-secure-stage revision29 canlı kaynakları üzerinden sadece e
 NOT RUN: Build40 Xcode arşivi ve TestFlight yüklemesi. Build38 önceki görsel sürümüdür; yeni kediyi içermez.
 
 Release PASS: 29 Kasım /Users/barisgur/Library/Developer/Xcode/Archives/2026-11-29/Cafeverse 29.11.2026, 22.32.xcarchive. Info.plist0.9.19/40, Web SHA256 test edilmiş oluşturulan paketle eşit; playful-cat-roam içeriyor. Xcode App Store Connect yükleme ekranı “Cafeverse 0.9.19 (40) uploaded” doğrulandı. Harici grup ve iPhone erişimi henüz kontrol ediliyor; production yayını yapılmadı.
+
+Harici dağıtım SUBMITTED: Build38 bekleyen inceleme talebi Remove from Review ile geri çekildi; en son Build40 Kubra Test grubuna (2 testçi) eklendi. Automatically notify testers açık. Submit for Review tamamlandı; 0.9.19 (40) Waiting for Review doğrulandı. Apple UUID3068cf4a-fb43-40a1-914b-ac8c00ebf908. Harici testçi erişimi henüz yok; Apple onayı bekleniyor.
