@@ -15,3 +15,5 @@ PASS: Supabase cafe-secure-stage revision31 ACTIVE. Revision30 canlı kaynaklar�
 Release: 29 Kasım23:48 arşivi oluşturuldu. Info.plist0.9.19/41; arşiv Web/index.html test edilmiş iOS/App/Web/index.html ile byte eşit ve guestAvatars içeriyor. Xcode App Store Connect yüklemesi başlatıldı; Apple sonucu henüz doğrulanmadı.
 
 Upload PASS: Xcode “Cafeverse 0.9.19 (41) uploaded” / “App upload complete” doğrulandı. Apple işleme ve test erişimi kontrol ediliyor.
+
+Dahili TestFlight erişimi PASS: Apple’ın “Cafeverse OOPS Cafe 0.9.19 (41) for iOS is now available to test.” maili barisgur@gmail.com adresine 29 Kasım23:54:49 İstanbul saatinde geldi. Gmail ID1a22916ccae9b0b1. Fiziksel iPhone oynanışı yapılmadı; kullanıcı TestFlight’tan Güncelle ile kurabilir.
