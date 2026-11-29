@@ -9,4 +9,10 @@ Marketing version: 0.9.19. Hazırlanan iOS build: 35.
 
 PASS: npm test çıkış 0; 211 PASS satırı. TR→EN→TR, altı tekrar, yeniden açılış tercihi, önbellekteki mesajlar, DOM metni ve title geri dönüş testi dahil. npm test iOS Web paketini yeniden üretti. git diff --check temiz.
 
-NOT RUN: fiziksel iPhone doğrulaması, Xcode imzalı arşiv ve Build 35 TestFlight yüklemesi. Build 34 telefonda bu düzeltmeyi içermez.
+NOT RUN: fiziksel iPhone doğrulaması. Build 34 telefonda bu düzeltmeyi içermez.
+
+## 29 Kasım dağıtım denemesi
+
+PASS: Xcode Release arşivi oluşturuldu: `/Users/barisgur/Library/Developer/Xcode/Archives/2026-11-29/Cafeverse 29.11.2026, 17.18.xcarchive`. Info.plist: 0.9.19 / CFBundleVersion 35. Arşiv Web/index.html SHA256 oluşturulan iOS paketine eşit.
+
+WAITING: Xcode TestFlight Internal Only dağıtımı Signing Cafeverse.app aşamasında. Dağıtım pipeline logu codesign çağrısında bekliyor; henüz upload success yok. Kullanıcıya macOS özel anahtar onayı soruldu. Apple tester erişimi ve mail doğrulanmadı.
