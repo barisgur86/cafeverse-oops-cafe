@@ -13,3 +13,5 @@ PASS: tarayıcı görsel önizlemesi; altı tarif sunumu ve 13 yerleştirilmiş 
 NOT RUN: fiziksel iPhone, Xcode arşivi, Build38 TestFlight yüklemesi. Build37 önceki ekran düzeltmesiyle harici beta incelemesinde.
 
 PASS: Son npm run build exit0; güncel appearance.js, normal /assets/ → assets/ paket dönüşümü sonrası iOS Web içinde tam olarak doğrulandı.
+
+29 Kasım dağıtım: Release arşivi PASS, /Users/barisgur/Library/Developer/Xcode/Archives/2026-11-29/Cafeverse 29.11.2026, 21.00.xcarchive. CFBundleShortVersionString 0.9.19 / CFBundleVersion38 ve Web SHA256 eşleşmesi doğrulandı. Xcode App Store Connect dağıtımı Signing Cafeverse.app aşamasında bekliyor; özel anahtar izni kullanıcıya soruldu. Upload success ve Build38 tester erişimi henüz yok.
