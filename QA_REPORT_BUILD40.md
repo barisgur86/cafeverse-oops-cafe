@@ -10,3 +10,5 @@ PASS: Chrome gerçek oluşturulan uygulama, yerel sahte hesap,390×763. İki ked
 Sunucu PASS: cafe-secure-stage revision29 canlı kaynakları üzerinden sadece engine.generated katalog alanına playfulcat:100 eklendi. Revision30 ACTIVE; yeniden indirilen kaynaklarda tek değişen dosya ve tek katalog eklemesi doğrulandı. Mevcut doğrulama/auth yapılandırması korundu. /health200; oturumsuz /api/me401. Canlı oyuncu verisi test amacıyla değiştirilmedi; DB migration gerekmedi.
 
 NOT RUN: Build40 Xcode arşivi ve TestFlight yüklemesi. Build38 önceki görsel sürümüdür; yeni kediyi içermez.
+
+Release PASS: 29 Kasım /Users/barisgur/Library/Developer/Xcode/Archives/2026-11-29/Cafeverse 29.11.2026, 22.32.xcarchive. Info.plist0.9.19/40, Web SHA256 test edilmiş oluşturulan paketle eşit; playful-cat-roam içeriyor. Xcode App Store Connect yükleme ekranı “Cafeverse 0.9.19 (40) uploaded” doğrulandı. Harici grup ve iPhone erişimi henüz kontrol ediliyor; production yayını yapılmadı.
