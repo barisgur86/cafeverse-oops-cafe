@@ -49,3 +49,16 @@ body>.cafe-master-mute{right:14px;top:12px}.stats{padding-right:54px}.coin-shop-
 @keyframes cosmetic-shimmer{0%,100%{opacity:1}50%{opacity:.72}}
 @keyframes drink-steam{0%,100%{opacity:.35;translate:0 1px}50%{opacity:.8;translate:0 -3px}}
 @media(prefers-reduced-motion:reduce){.decor-motion,.cosmetic-accent,.drink-steam,.drink-sparkle{animation:none!important}}
+/* Separate playful cat follows the clear front aisle, not the sleeping cat's sill. */
+.playful-cat-route{animation:playful-cat-roam 24s linear infinite}
+.playful-cat-facing{animation:playful-cat-turn 24s steps(1,end) infinite;transform-box:fill-box;transform-origin:center}
+.playful-cat-body{animation:playful-cat-step .42s ease-in-out infinite alternate}
+.playful-cat-tail{animation:playful-cat-tail .9s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:85% 90%}
+.playful-cat-paw{transform-box:fill-box;transform-origin:50% 0;animation:playful-cat-paw .42s ease-in-out infinite alternate}
+.cat-paw-b{animation-delay:-.42s}
+@keyframes playful-cat-roam{0%,100%{translate:0 0}30%,70%{translate:var(--cat-near-x) var(--cat-near-y)}50%{translate:var(--cat-far-x) var(--cat-far-y)}}
+@keyframes playful-cat-turn{0%,100%{scale:1 1}50%{scale:-1 1}}
+@keyframes playful-cat-step{from{translate:0 0}to{translate:0 -2px}}
+@keyframes playful-cat-tail{from{rotate:-9deg}to{rotate:12deg}}
+@keyframes playful-cat-paw{from{rotate:-16deg}to{rotate:16deg}}
+@media(prefers-reduced-motion:reduce){.playful-cat-route,.playful-cat-facing,.playful-cat-body,.playful-cat-tail,.playful-cat-paw{animation:none!important}}

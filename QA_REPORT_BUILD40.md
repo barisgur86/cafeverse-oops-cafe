@@ -1,0 +1,12 @@
+# Build 40 — Ayrı Oyuncu Kedi
+
+0.9.19 (40). Mevcut Uykucu Kedi ID cat, fiyat100 ve pencere önü anchor835/195 korunur; orijinal decor-cat.svg HEAD ile byte eşitliği doğrulandı. Yeni pet playfulcat, Oyuncu Kedi / Playful Cat,100coin. Ayrı sahiplik ve yerleştirme kaydı. Satın alınan fakat yerleştirilmemiş pet sahnede görünmez.
+
+Oyuncu Kedi ön koridorda 640/620 →860/620 →980/565 →başlangıç rotasını izler. Ön katmanda; tek gölge, ayrı pati/kuyruk/yön animasyonları. Pointer events none; masa veya servis durumuna yazmaz. Hareketi Azalt ve mevcut scene-paused animasyon durdurma kuralı korunur. Uykucu Kedi yerinden kaldırılmadı veya değiştirilmedi.
+
+PASS: npm test exit0, 213 PASS satırı. Yeni tests/playful-cat.mjs: iki ayrı pet, ownership/placement, tek dolaşan kedi, sabit önizleme, rota sınırları,100coin idempotent satın alma ve yeniden açılış.
+PASS: Chrome gerçek oluşturulan uygulama, yerel sahte hesap,390×763. İki kedi birlikte görüldü. Uykucu anchor835/195; Oyuncu anchor640/620. Değişen translate230px→147px ve zıt pati açıları/kuyruk rotasyonu yürüyüşü doğruladı. Fiziksel iPhone testi değildir.
+
+Sunucu PASS: cafe-secure-stage revision29 canlı kaynakları üzerinden sadece engine.generated katalog alanına playfulcat:100 eklendi. Revision30 ACTIVE; yeniden indirilen kaynaklarda tek değişen dosya ve tek katalog eklemesi doğrulandı. Mevcut doğrulama/auth yapılandırması korundu. /health200; oturumsuz /api/me401. Canlı oyuncu verisi test amacıyla değiştirilmedi; DB migration gerekmedi.
+
+NOT RUN: Build40 Xcode arşivi ve TestFlight yüklemesi. Build38 önceki görsel sürümüdür; yeni kediyi içermez.

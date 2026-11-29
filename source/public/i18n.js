@@ -112,7 +112,7 @@
  "Teslim bekleyen satın almalar yeniden açılışta kontrol edilir.":"Pending purchases are checked the next time you open the game.",
  "coin eklendi":"coins added"
  };
- Object.assign(en,{'Silinmiş kafe':'Deleted café','Paket servis':'Takeaway service','Teslim Et!':'Hand over!','Dört kişilik masaya servis':'Table service','Teslim ediliyor…':'Delivering…','Coin bakiyesi':'Coin balance','dolu':'occupied','yolda':'arriving','ayrılıyor':'leaving','ürün teslim edildi':'items delivered'});
+ Object.assign(en,{'Oyuncu Kedi':'Playful Cat','Silinmiş kafe':'Deleted café','Paket servis':'Takeaway service','Teslim Et!':'Hand over!','Dört kişilik masaya servis':'Table service','Teslim ediliyor…':'Delivering…','Coin bakiyesi':'Coin balance','dolu':'occupied','yolda':'arriving','ayrılıyor':'leaving','ürün teslim edildi':'items delivered'});
  const ordered=Object.keys(en).sort((a,b)=>b.length-a.length);
  const savedLanguage=localStorage.getItem('cafeverse.language');
  let language=['tr','en'].includes(savedLanguage)?savedLanguage:globalThis.CafeLanguage;
