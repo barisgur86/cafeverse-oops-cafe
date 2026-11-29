@@ -11,3 +11,5 @@ PASS: tarayıcı görsel önizlemesi; altı tarif sunumu ve 13 yerleştirilmiş 
 
 Önizleme: outputs/drinks-items-preview.html (kendi görsellerini içeren bağımsız HTML).
 NOT RUN: fiziksel iPhone, Xcode arşivi, Build38 TestFlight yüklemesi. Build37 önceki ekran düzeltmesiyle harici beta incelemesinde.
+
+PASS: Son npm run build exit0; güncel appearance.js, normal /assets/ → assets/ paket dönüşümü sonrası iOS Web içinde tam olarak doğrulandı.
