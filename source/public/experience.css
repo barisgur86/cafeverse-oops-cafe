@@ -31,21 +31,21 @@ body>.cafe-master-mute{right:14px;top:12px}.stats{padding-right:54px}.coin-shop-
 }
 /* Cosmetic motion stays inside the existing anchored object; no per-frame JS. */
 .decor-motion{transform-box:fill-box;transform-origin:50% 100%;animation-delay:var(--decor-delay,0s)!important}
-.decor-motion-sway{animation:decor-sway 4.8s ease-in-out infinite}
-.decor-motion-breathe{animation:decor-breathe 4s ease-in-out infinite}
-.decor-motion-jelly{animation:decor-jelly 3.6s ease-in-out infinite}
-.decor-motion-hop{animation:decor-hop 5s ease-in-out infinite}
-.decor-motion-glow{animation:decor-glow 4.2s ease-in-out infinite}
+.decor-motion-sway{animation:decor-sway 3.2s ease-in-out infinite}
+.decor-motion-breathe{animation:decor-breathe 3.4s ease-in-out infinite}
+.decor-motion-jelly{animation:decor-jelly 2.6s ease-in-out infinite}
+.decor-motion-hop{animation:decor-hop 3s ease-in-out infinite}
+.decor-motion-glow{animation:decor-glow 3.2s ease-in-out infinite}
 .cosmetic-accent{animation:cosmetic-shimmer 5s ease-in-out infinite}
 .drink-steam{animation:drink-steam 3s ease-in-out infinite}
 .drink-sparkle{animation:cosmetic-shimmer 3.5s ease-in-out infinite}
 .decor-ghost .decor-motion{animation:none!important}
 #living-cafe.scene-paused .iso-world .decor-motion,#living-cafe.scene-paused .iso-world .cosmetic-accent,#living-cafe.scene-paused .iso-world .drink-steam,#living-cafe.scene-paused .iso-world .drink-sparkle{animation-play-state:paused!important}
-@keyframes decor-sway{0%,100%{rotate:-1.5deg}50%{rotate:1.5deg}}
-@keyframes decor-breathe{0%,100%{scale:1 1}50%{scale:1.015 1.035}}
-@keyframes decor-jelly{0%,65%,100%{scale:1 1}75%{scale:1.05 .94}85%{scale:.98 1.03}}
-@keyframes decor-hop{0%,70%,100%{translate:0 0}80%{translate:0 -4px}90%{translate:0 0}}
-@keyframes decor-glow{0%,100%{opacity:1}50%{opacity:.78}}
+@keyframes decor-sway{0%,100%{rotate:-5deg}25%{rotate:2deg}50%{rotate:5deg}75%{rotate:-2deg}}
+@keyframes decor-breathe{0%,100%{scale:1 1;rotate:-1deg}35%{scale:1.04 1.075;rotate:2deg}65%{scale:1.015 1.025;rotate:-2deg}}
+@keyframes decor-jelly{0%,100%{scale:1 1;rotate:0deg}20%{scale:1.13 .84;rotate:-3deg}40%{scale:.92 1.12;rotate:3deg}60%{scale:1.07 .93;rotate:-2deg}80%{scale:.98 1.03;rotate:1deg}}
+@keyframes decor-hop{0%,15%,65%,100%{translate:0 0;scale:1 1;rotate:0deg}20%{translate:0 0;scale:1.08 .9;rotate:-3deg}32%{translate:0 -14px;scale:.97 1.04;rotate:4deg}43%{translate:0 0;scale:1.1 .88;rotate:-2deg}53%{translate:0 -7px;scale:1 1.03;rotate:2deg}}
+@keyframes decor-glow{0%,100%{opacity:1;scale:1 1}50%{opacity:.72;scale:1.035 1.035}}
 @keyframes cosmetic-shimmer{0%,100%{opacity:1}50%{opacity:.72}}
 @keyframes drink-steam{0%,100%{opacity:.35;translate:0 1px}50%{opacity:.8;translate:0 -3px}}
 @media(prefers-reduced-motion:reduce){.decor-motion,.cosmetic-accent,.drink-steam,.drink-sparkle{animation:none!important}}
