@@ -7,3 +7,5 @@ PASS gerçek Chromium390×763 yerel fixture: tüm üç tarifin gerçek + malzeme
 PASS Supabase cafe-secure-stage rev32 ACTIVE. Canlı rev31'in yalnızca engine.generated dosyasında ITEMS/PRICE/FORMULAS/recipeLevels ve iki stok/süre satırı değişti. İndirilen16 dosya beklenenle eşit; health200/unauthenticated me401. Auth ve diğer canlı işlevler korundu. Oyuncu verisi test amacıyla değiştirilmedi, migration gerekmedi.
 
 Xcode arşivi/TestFlight sürüyor. Fiziksel iPhone/Sandbox satın alma testleri yapılmadı.
+
+Release BLOCKED: Xcode Release derlemesi Sign Cafeverse.app adımında macOS özel anahtar izni bekliyor. Kullanıcıya codesign onayı istendi.43 arşivi henüz tamamlanmadı,TestFlight43 yüklenmedi. Telefonda önceki42 yalnızca notları içerir.
