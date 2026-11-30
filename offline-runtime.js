@@ -82,8 +82,8 @@ function createOfflineCafe(storage,clock=()=>Date.now()){
    const order=body.order_id?s.serviceOrders?.[body.order_id]:null;
    if(order?.status==='arriving'&&clock()>=order.arrives_at)order.status='seated';
    if(body.order_id&&(!order||order.status!=='seated'||!order.items.some(it=>it.customer_id===body.customer_id&&it.recipe===recipe)||s.preparations.some(p=>p.order_id===order.id&&p.customer_id===body.customer_id&&p.status==='ready')))failure('Müşteri siparişi eşleşmiyor.',409);
-   const stock={},cost=Object.entries(amounts).reduce((sum,[k,n])=>{stock[k]=Math.min(s.pantry[k]||0,n);return sum+(n-stock[k])*C.PRICE[k]},0);debit(cost);for(const [k,n] of Object.entries(stock))s.pantry[k]-=n;
-   const machine=C.FORMULAS[recipe]?.coffee?'espresso':'blender',saving=C.upgrades.filter(u=>s.bought.includes(u.id)&&(!u.machine||u.machine===machine)).reduce((sum,u)=>sum+(u.speed||0),0),duration=Math.round(5000*(1-Math.min(.6,saving)));
+   const stock={},cost=Object.entries(amounts).reduce((sum,[k,n])=>{stock[k]=Math.min(s.pantry[k]||0,n);return sum+(n-stock[k])*C.PRICE[k]},0);debit(cost);for(const [k,n] of Object.entries(stock))s.pantry[k]=Math.max(0,(s.pantry[k]||0)-n);
+   const machine=C.FORMULAS[recipe]?.coffee?'espresso':'blender',saving=C.upgrades.filter(u=>s.bought.includes(u.id)&&(!u.machine||u.machine===machine)).reduce((sum,u)=>sum+(u.speed||0),0),duration=recipe===20?4000:Math.round(5000*(1-Math.min(.6,saving)));
    const preparation={id:rid,recipe,stock,cost,duration,ready_at:(clock()+duration)/1000,status:'ready',...(order?{order_id:order.id,customer_id:body.customer_id}:{})};s.preparations.push(preparation);if(order){const item=order.items.find(it=>it.customer_id===body.customer_id);item.preparation=preparation.id;item.readyAt=preparation.ready_at*1000;}if(recipe>=0&&!s.found.includes(recipe))s.found.push(recipe);extra.preparation=preparation;
   }else if(path==='/api/service-batches/serve'){
    const ids=body.preparations;if(!Array.isArray(ids)||ids.length<1||ids.length>4||new Set(ids).size!==ids.length||ids.some(x=>typeof x!=='string'))failure('Servis tepsisi geçersiz.');

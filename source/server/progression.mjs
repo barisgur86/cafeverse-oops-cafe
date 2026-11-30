@@ -1,4 +1,4 @@
-export const recipeLevels=[1,2,3,4,5,6,2,1,2,3,4,3,2,4,6,5,7,8];
+export const recipeLevels=[1,2,3,4,5,6,2,1,2,3,4,3,2,4,6,5,7,8,3,2,3];
 export const upgrades=[
  {id:'table2',name:'İkinci masa',level:2,cost:250,capacity:1},
  {id:'espresso2',name:'Espresso makinesi II',level:3,cost:400,speed:.15,machine:'espresso'},
@@ -15,4 +15,4 @@ export const upgrades=[
 
 ];
 export function progress(served,bought=[]){const xp=served*35,level=Math.min(10,1+Math.floor(xp/105));return {xp,level,nextXP:level===10?null:level*105,levelStart:(level-1)*105,upgrades:bought,capacity:1+upgrades.filter(u=>bought.includes(u.id)).reduce((n,u)=>n+(u.capacity||0),0),catalog:upgrades,recipeLevels}}
-export function prepareSeconds(recipe,bought){const machine=[2,5,6,8,10,14,17].includes(recipe)?'espresso':'blender',saving=upgrades.filter(u=>bought.includes(u.id)&&(!u.machine||u.machine===machine)).reduce((sum,u)=>sum+(u.speed||0),0);return 5*(1-Math.min(.6,saving))}
+export function prepareSeconds(recipe,bought){if(recipe===20)return 4;const machine=[2,5,6,8,10,14,17].includes(recipe)?'espresso':'blender',saving=upgrades.filter(u=>bought.includes(u.id)&&(!u.machine||u.machine===machine)).reduce((sum,u)=>sum+(u.speed||0),0);return 5*(1-Math.min(.6,saving))}

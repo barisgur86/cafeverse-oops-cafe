@@ -29,7 +29,7 @@
   return `<svg class="service-reference-outfit" viewBox="0 0 941 1672" aria-hidden="true" focusable="false"><g transform="${transform}">${outfitSvg(look)}</g></svg>`;
  }
  function drinkSvg(r={},x=0,y=0,scale=1){
-  const formula=r.formula||{},iced=Number(formula.ice)>0,cream=Number(formula.cream)>0,berry=Number(formula.berry)>0,cocoa=Number(formula.cocoa)>0,stars=Number(formula.star)>0;
+  const formula=r.formula||{},iced=Number(formula.ice)>0,cream=Number(formula.cream||formula.whippedCream)>0,berry=Number(formula.berry||formula.raspberry)>0,cocoa=Number(formula.cocoa)>0,stars=Number(formula.star)>0;
   const color=/^#[0-9a-f]{3,8}$/i.test(r.color||'')?r.color:'#ff99bb',escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const ice=iced?'<g class="drink-ice" fill="#efffff99" stroke="#fff" stroke-width=".8"><path d="m-11-36 10 1-1 10-10-1Z"/><path d="m3-30 10-2 1 10-10 2Z"/></g>':'';
   const fruit=berry?'<g class="drink-fruit" fill="#ef3985" stroke="#ffb2c9" stroke-width=".7"><circle cx="-8" cy="-17" r="3"/><circle cx="8" cy="-10" r="3"/><circle cx="-5" cy="-7" r="2"/></g>':'';
