@@ -23,3 +23,10 @@
 #living-cafe .iso-world,#living-cafe.expanded-cafe .iso-world{inset:calc(max(8px,env(safe-area-inset-top)) + 108px) 0 calc(max(7px,env(safe-area-inset-bottom)) + 236px)}
 @media(max-width:360px){#living-cafe .iso-brand{display:none}#living-cafe .iso-hud>.iso-wallet{flex:1;max-width:none}#living-cafe .iso-objectives{gap:2px 6px}#living-cafe .iso-objectives b,#living-cafe .iso-objectives span{font-size:10px}}
 @media(max-height:520px) and (orientation:landscape){#living-cafe .iso-hud{right:44%;height:44px}#living-cafe .iso-objectives{top:8px;left:58%;right:12px}#living-cafe .iso-order{left:38%;max-height:48dvh}#living-cafe .iso-tools{right:65%}#living-cafe .iso-table-targets{left:38%}#living-cafe .iso-world,#living-cafe.expanded-cafe .iso-world{inset:62px 0 65px}#living-cafe .iso-brand small{display:none}}
+/* Short landscape phones need a separate summary column, below the HUD.
+   Keeping it above the order tabs makes long TR/EN summaries overlap them. */
+@media(max-width:700px) and (max-height:520px) and (orientation:landscape){
+ #living-cafe .iso-brand{display:none}
+ #living-cafe .iso-objectives{top:62px;left:max(12px,env(safe-area-inset-left));right:65%;grid-template-columns:minmax(0,1fr);gap:3px;padding:6px 8px;max-height:calc(100dvh - 127px - env(safe-area-inset-bottom));overflow-y:auto;pointer-events:auto}
+ #living-cafe .iso-objectives b,#living-cafe .iso-objectives span{font-size:10px;line-height:1.2}
+}
