@@ -18,3 +18,5 @@ Görsel üretimi bu kapsamın dışında. Bu liste önceki maddelerin yerine ge�
 | D3 | Gerçek iPhone FPS/ısınma ve ilk20dk oyuncu ekonomisi | BLOCKED: fiziksel cihaz ölçümü yok. Node CPU ve deterministik simülasyonla karıştırılmaz. |
 
 Güvenlik danışmanı: stage8sunucu tablosu policiesizRLS ile client erişimine kapalı; cloud SELECT user_id=auth.uid()+active-account. Legacy public.cafe_cloud_push anon'a kapalı, authenticated'a kasıtlı açık veauth.uid() kapsamlı SECURITY DEFINER; advisor uyarısı bu eski yola ait, yeni erişim verilmedi. Leaked password protection kapalı uyarısı mevcut; ücret/kimlik ayarları değiştirilmedi. Bunlar otomatik olarak giderildi diye raporlanmaz.
+
+Dağıtım54 tamamlandı: arşiv/Web kimliği QA_REPORT_BUILD54.md içinde. Barış maili doğrulandı, Kubra Test54 Testing ve otomatik bildirim doğrulandı. Bu dağıtım PROD1/D1-D3 için gerçek test yapılmış olduğu anlamına gelmez.
