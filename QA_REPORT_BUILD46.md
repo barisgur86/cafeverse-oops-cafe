@@ -19,3 +19,5 @@
 - Simulator CLI CoreSimulatorService bağlantısı sandbox altında engellendi; fiziksel/Simulator oynanış videosu üretilmedi.
 
 Release arşivi ve TestFlight sonucu takip ediliyor.
+
+Son paket ekran testleri PASS: 390×844,320×568 ve568×320 TR/EN,15 ekran/akış. Yeni çakışma kontrolü üç ölçüde geçti. Build46 Xcode Release derlemesi başladı; Swift derleme/link başarılı, Sign Cafeverse.app adımında macOS özel anahtar izni bekleniyor. Bu aşamada arşiv ve yükleme tamamlandı sayılmaz.
