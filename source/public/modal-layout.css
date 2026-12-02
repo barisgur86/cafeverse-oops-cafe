@@ -8,3 +8,7 @@ body>dialog .shop-heading>div:first-child,body>dialog .studio-head>div:first-chi
 body>dialog .shop-heading .dialog-utilities,body>dialog .studio-head .dialog-utilities,body>dialog .flow-header .dialog-utilities{margin:0;flex:0 0 auto}
 body>dialog h1,body>dialog h2,body>dialog h3{overflow-wrap:anywhere}
 @media(max-height:520px){body>dialog{scroll-padding-block:8px}.dialog-utilities{margin-bottom:4px}}
+/* The portrait service stage already owns its header: utilities must not add a
+   separate 52px flow row above its fixed-ratio scene on short iPhones. */
+body>dialog.service-reference>.dialog-utilities{position:absolute;left:calc(2% + 52px);top:2%;z-index:10;min-height:0;margin:0}
+body>dialog.service-reference .service-reference-close{width:44px;height:44px;min-height:44px;z-index:10}
