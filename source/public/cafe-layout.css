@@ -1,10 +1,10 @@
 /* Compact HUD and bottom dock are independent of the world camera. */
-#living-cafe .iso-hud{top:max(8px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));gap:5px!important;height:46px;flex-wrap:nowrap}
-#living-cafe .iso-brand{font-size:20px!important;letter-spacing:-1px;min-width:0;flex:1}
+#living-cafe .iso-hud{display:flex!important;top:max(8px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));gap:5px!important;height:46px;flex-wrap:nowrap}
+#living-cafe .iso-brand{font-size:20px!important;letter-spacing:-1px;min-width:0;flex:1;overflow:hidden;white-space:nowrap}
 #living-cafe .iso-brand small{font-size:7px;letter-spacing:.5px}
 #living-cafe .iso-hud>button{min-width:44px!important;min-height:44px;height:44px;box-sizing:border-box;padding:4px;font-size:20px;flex:0 0 44px}
-#living-cafe .iso-hud>.iso-wallet{width:auto;max-width:125px;min-width:90px!important;display:flex;flex-direction:column;justify-content:center;gap:1px;flex:0 1 125px;padding:3px 8px;white-space:nowrap}
-#living-cafe .iso-wallet b{font-size:15px!important;line-height:1.2}#living-cafe .iso-wallet span{font-size:9px;line-height:1.2}
+#living-cafe .iso-hud>.iso-wallet{width:auto!important;max-width:125px;min-width:90px!important;display:flex;flex-direction:column;justify-content:center;gap:1px;flex:0 1 125px;padding:3px 8px;white-space:nowrap}
+#living-cafe .iso-wallet b{font-size:15px!important;line-height:1.2}#living-cafe .iso-wallet span{font-size:9px!important;line-height:1.2;white-space:nowrap!important}
 #living-cafe .iso-objectives{top:calc(max(8px,env(safe-area-inset-top)) + 54px);left:12px;right:12px;max-width:none;padding:6px 10px;border-radius:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 8px;box-sizing:border-box;pointer-events:none}
 #living-cafe .iso-objectives b,#living-cafe .iso-objectives span{font-size:11px;line-height:1.25;min-width:0;overflow-wrap:anywhere}
 #living-cafe .iso-tools{top:auto;bottom:max(7px,env(safe-area-inset-bottom));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));height:50px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;z-index:4}
