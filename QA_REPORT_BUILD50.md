@@ -17,4 +17,12 @@ Mevcut görseller ve kayıtlar korunarak Build49 üzerine geliştirilmiştir. iP
 ## Dürüst sınırlar
 Yeni bitmap, temiz zemin, yeni yön/poz/ikon seti verilmedi; bunlara bağlı sanat/perspektif iyileştirmeleri tamamlandı sayılmıyor. İki fiziksel cihazla bulut kayıt, gerçek Sandbox satın alma/pending/iptal/iade ve fiziksel iPhone kalabalık kafe/20dk ekonomi ölçümü yapılmadı. Mevcut50coin aktarımı ayrı önce/sonra testinde doğrulanmıştır; alıcı telefon görünümü henüz doğrulanmadı. PR erişim engeli sürer.
 
-Release50: Xcode Release/Any iOS Device derlemesi Sign Cafeverse.app aşamasında macOS özel anahtar iznini bekliyor. Arşiv/yükleme tamamlandı sayılmadı; Build50 TestFlight erişimi ve bildirimleri BLOCKED. İmzalanacak Web/index.html test edilen iOS/App/Web/index.html ile byte-identical; SHA256 c5bab1e4f9ba2d7c96d8561810f72ae0ef182ff974385e1bdf2426c8d6fb8de3. Kaynak commit ebcd2a6 GitHub’a push edildi; çalışma ağacı temiz. Anahtar izni kullanıcıdan istendi, yanıt bekleniyor.
+Release50 arşiv, upload ve grup dağıtımı PASS. Aşağıdaki dağıtım kanıtları doğrulandı.
+
+## Dağıtım — 3 Aralık 2026
+- Kullanıcı özel anahtar iznini tamamladı. Xcode Release arşivi başarıyla oluştu: `/Users/barisgur/Library/Developer/Xcode/Archives/2026-12-03/Cafeverse 3.12.2026, 00.04.xcarchive`.
+- Arşiv Info.plist: marketing 0.9.19, CFBundleVersion 50; arşiv Web dosyası test edilen kaynakla byte-identical.
+- Xcode: App upload complete, Cafeverse 0.9.19 (50) uploaded. App Store Connect: Build50 Processing, oluşturulma 00:07. İşlenme tamamlandı. Kubra Test grubuna Build50 eklendi, Automatically notify testers checked olarak gönderildi ve Build 0.9.19 (50) Testing durumu doğrulandı.
+
+- Barış TestFlight bildirimi Gmail’de doğrulandı: subject `Cafeverse OOPS Cafe 0.9.19 (50) for iOS is now available to test.`, 3 Aralık 00:15:29 İstanbul; mail id `1a2389cccce98bd4`. Kübra grubuna bildirim tetiklendi; Kübra gelen kutusu teslimi erişim olmadığı için doğrulanmadı.
+- Kaynak commit `ebcd2a6`, önceki QA raporu `e3d763f` GitHub’a gönderildi. Yeni fiziksel iPhone/Sandbox doğrulaması yapılmadı.
