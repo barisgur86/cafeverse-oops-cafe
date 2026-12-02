@@ -22,3 +22,5 @@ elements.get('gift-code').oninput({target:{value:'BBBBBBBBBB'}});
 assert.equal(vm.runInContext('coinGiftNotice',ctx),'');assert.equal(elements.get('gift-status').textContent,'');
 assert.equal(vm.runInContext('coinGiftTarget',ctx),null);assert.equal(elements.get('gift-send').disabled,true);assert.equal(ctx.state.coins,5473);assert.equal(ctx.state.giftableCoins,382);
 console.log('PASS gift correction: self code blocked locally, corrected input clears stale error/recipient, send remains disabled and wallet unchanged.');
+ctx.render();assert.match(root.html,/<details class="gift-rules"><summary>/);assert.match(root.html,/Which coins can I send\?|Hangi coinleri gönderebilirim\?/);assert.match(root.html,/<p id="gift-status" role="status" aria-live="polite">/);
+console.log('PASS gift layout: sendable-coin rules remain accessible in a disclosure and result has a dedicated live status.');
