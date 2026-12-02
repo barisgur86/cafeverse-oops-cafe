@@ -1,0 +1,10 @@
+/* Shared dialog bounds and controls. Position controls in flow, never over titles. */
+body.cafe-modal-open>#living-cafe,body.cafe-modal-open>main{pointer-events:none}
+body>dialog{box-sizing:border-box;max-width:calc(100vw - max(12px,env(safe-area-inset-left)) - max(12px,env(safe-area-inset-right)));max-height:calc(100dvh - max(12px,env(safe-area-inset-top)) - max(12px,env(safe-area-inset-bottom)));overflow-y:auto;overscroll-behavior:contain;overflow-wrap:anywhere;scroll-padding-block:12px}
+body>dialog .dialog-utilities{display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-shrink:0;margin:0 0 8px;min-height:44px}
+body>dialog .dialog-master-mute{position:static;inset:auto;display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;min-height:44px;margin:0;padding:0;box-sizing:border-box;z-index:auto}
+body>dialog .shop-heading,body>dialog .studio-head,body>dialog .flow-header{gap:8px;flex-wrap:wrap}
+body>dialog .shop-heading>div:first-child,body>dialog .studio-head>div:first-child{min-width:0;flex:1 1 160px}
+body>dialog .shop-heading .dialog-utilities,body>dialog .studio-head .dialog-utilities,body>dialog .flow-header .dialog-utilities{margin:0;flex:0 0 auto}
+body>dialog h1,body>dialog h2,body>dialog h3{overflow-wrap:anywhere}
+@media(max-height:520px){body>dialog{scroll-padding-block:8px}.dialog-utilities{margin-bottom:4px}}
