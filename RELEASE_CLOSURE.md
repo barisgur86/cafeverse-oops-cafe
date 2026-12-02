@@ -1,0 +1,20 @@
+# Sabit kapanış listesi — Build54 / 3 Aralık 2026
+
+Görsel üretimi bu kapsamın dışında. Bu liste önceki maddelerin yerine geçer; cihaz/sunum işleri her sürümde yeni yazılım eksiği gibi yeniden açılmaz.
+
+| ID | İş | Durum / kanıt |
+|---|---|---|
+| SW1 | Masa/paket hazırlama, teslim, tek ödül, kurtarma; oturma/ürün katmanları | PASS npm test227. Build53 oturma ve servis paneli düzeltmesi korunur. |
+| SW2 | Yerel/bulut kayıt, hesap ayrımı, kesinti/yeniden açılış, çakışma kurtarma | PASS otomatik cloud-save/cloud-sync/secure-client/account testleri. Gerçek cihaz onayı D1 altında. |
+| SW3 | Satın alma doğrulaması, tek işlem kimliği, atomik coin, sahip hesap, pending/cancel/retry/refund | PASS otomatik apple-signature/store/secure-economy testleri. Gerçek Apple ödeme onayı D2 altında. |
+| SW4 | Coin gönderme ve hesap erişimi | PASS gift/account regresyonları. Önce/sonra50coin sunucu testi önceki kanıtla doğrulanmıştı; yeni canlı transfer yapılmadı. Alıcı telefon D1 altında. |
+| SW5 | Küçük ekran/TR-EN ve servis kontrol erişimi | Build53 Chromium390×844/320×568 gerçek servis modal testi PASS; kaynak54'te değişmedi. |
+| SW6 | Ses ve recovery yönlendirmesi | PASS native Swift testleri0/10/50/100,mute,stale event; session/callback/cancel/URL izolasyonu. |
+| SW7 | Sahne/senkron/performance ve ekonomi kontrolü | PASS Node profil ve regresyonlar; background/menu0timer, 1000sipariş/4000hazırlık okunur profil. Ekonomi simülasyonu63servis,ilk geliştirme57.15sn,bitiş1904coin. Gerçek iPhone ölçümü D3 altında. |
+| LIVE1 | Canlı sunucu, Apple sertifika/OCSP, auth negatif testleri, RLS | PASS ready/Sandbox/independent-pickup/server-backup; certificate ready:true; yetkisiz/invalid Apple/empty login reddi;9stage tabloRLS açık. Canlı oyuncu verisi değiştirilmedi. |
+| PROD1 | Apple token revocation yapılandırması | BLOCKED: health.appleRevocation=false; Edge Function APPLE_AUTH_CLIENT_SECRET hazır değil. Preflight bu durumda FAIL kalır. Üretim hazır sayılmaz; TestFlight sandbox dağıtımı ayrı. Mevcut kullanıcı hesabı silinerek test yapılmadı. |
+| D1 | İki gerçek cihazda cloud ve alıcı coin görünümü | BLOCKED: bu oturumda iki fiziksel iPhone kontrolü yok. SW2/SW4 testlerinin yerine geçmez. |
+| D2 | Apple Sandbox gerçek satın alma/iptal/pending/iade | BLOCKED: fiziksel Apple satın alma onayı ve test hesabı oturumu yok. Otomatik JWS/işlem testleriyle karıştırılmaz. |
+| D3 | Gerçek iPhone FPS/ısınma ve ilk20dk oyuncu ekonomisi | BLOCKED: fiziksel cihaz ölçümü yok. Node CPU ve deterministik simülasyonla karıştırılmaz. |
+
+Güvenlik danışmanı: stage8sunucu tablosu policiesizRLS ile client erişimine kapalı; cloud SELECT user_id=auth.uid()+active-account. Legacy public.cafe_cloud_push anon'a kapalı, authenticated'a kasıtlı açık veauth.uid() kapsamlı SECURITY DEFINER; advisor uyarısı bu eski yola ait, yeni erişim verilmedi. Leaked password protection kapalı uyarısı mevcut; ücret/kimlik ayarları değiştirilmedi. Bunlar otomatik olarak giderildi diye raporlanmaz.
