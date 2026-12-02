@@ -22,3 +22,5 @@ Güvenlik danışmanı: stage8sunucu tablosu policiesizRLS ile client erişimine
 Dağıtım54 tamamlandı: arşiv/Web kimliği QA_REPORT_BUILD54.md içinde. Barış maili doğrulandı, Kubra Test54 Testing ve otomatik bildirim doğrulandı. Bu dağıtım PROD1/D1-D3 için gerçek test yapılmış olduğu anlamına gelmez.
 
 Build55: PROD1 için offlineclientsecretkurulumaracı/testi ve eksiksecretno-networkguard eklendi. GuardEdgev33uygulandı; gerçekanahtarolmadığıiçinPROD1açık. D2kullanıcıisteğiylebeklemede. D3yazılımsimülasyonu21tariflekapsamlandı; fizikselcihazkanıtıayrı. AyrıntıQA_REPORT_BUILD55.md.
+
+Build55 dağıtımı tamamlandı: TestFlight Testing, Barış gelen maili ve Kübra otomatik bildirimi doğrulandı. Ayrıntı QA_REPORT_BUILD55.md. PROD1/D1/D3 açık, D2 beklemede; yeni test yapılmış gibi işaretlenmedi.
