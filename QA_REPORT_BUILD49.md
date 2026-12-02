@@ -11,3 +11,7 @@ Gerçek50coin testi Build48'de kullanıcı tarafından yapıldı: önce sender12
 Mevcut oyuncu verileri ve görseller korunur. Yeni görsel üretilmedi. Fiziksel iPhone/Sandbox satın alma/iki cihaz bulut kabul testleri bu sürümde yapılmadı. PR erişim engeli devam ediyor; main merge edilmedi.
 
 Release49 arşivi başlatıldı; Apple upload/işleme ve Barış/Kübra erişimi takip edilecek.
+
+Release archive PASS: /Users/barisgur/Library/Developer/Xcode/Archives/2026-12-02/Cafeverse 2.12.2026, 23.18.xcarchive. Info.plist0.9.19/49; iPhonePortrait; Web test paketiyle birebir aynı,SHA256af3f07287a4cf4f1ecb5f0dcbf4ecdd81719effa81370f39a0b9586820dba657. Xcode App upload complete / Cafeverse0.9.19(49) uploaded doğrulandı. Apple işleme ve test erişimi bekleniyor. Kaynak commitfd9aa50 GitHub Desktop push complete.
+
+TestFlight erişimi PASS: Apple “Cafeverse OOPS Cafe0.9.19(49) for iOS is now available to test.” maili barisgur@gmail.com adresine2Aralık2026 23:30:46 İstanbul saatinde geldi (Gmail1a23873db67a2cc5). Kubra Test grubuna49 eklendi; Automatically notify testers işaretli gönderildi ve0.9.19(49) satırındaTesting doğrulandı. Kübra'nın kişisel posta kutusu okunmadı; otomatik bildirim etkin. Fiziksel iPhone oynanışı bu dağıtımda yapılmadı.
