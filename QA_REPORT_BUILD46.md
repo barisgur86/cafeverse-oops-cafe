@@ -21,3 +21,5 @@
 Release arşivi ve TestFlight sonucu takip ediliyor.
 
 Son paket ekran testleri PASS: 390×844,320×568 ve568×320 TR/EN,15 ekran/akış. Yeni çakışma kontrolü üç ölçüde geçti. Build46 Xcode Release derlemesi başladı; Swift derleme/link başarılı, Sign Cafeverse.app adımında macOS özel anahtar izni bekleniyor. Bu aşamada arşiv ve yükleme tamamlandı sayılmaz.
+
+GitHub push PASS: GitHub Desktop publish işlemi başarılı; git ls-remote origin, 2bb2abb90cb8e480384414cf61f5aa952f7f68e3 commitini doğruladı. CLI HTTPS kimliği eksikliği Desktop üzerinden aşıldı. PR BLOCKED: connector403 Resource not accessible by integration; Desktop Create Pull Request, Chrome'da GitHub giriş ekranına yönlendiriyor. PR oluşturulmadı ve main birleştirilmedi. Kaynak düzeltme commit9ced816.
