@@ -18,3 +18,6 @@
 Fiziksel iPhone/ikinci cihaz yok; gerçek Apple giriş, mail doğrulama/şifre sıfırlama, iki cihaz bulut senkronu, Sandbox satın alma/pending/iptal/iade ve gerçek iki hesap coin gönderme/ziyaret/takas testleri BLOCKED. Otomatik testler bunların yerine geçmez. Canlı hesap ve veri değişmedi. Yeni görseller teslim edilmedi. PR connector403 ve web GitHub giriş engeli nedeniyle oluşturulmadı; main merge edilmedi. Bu işleri tamamlanmış olarak raporlamıyoruz.
 
 Release48 arşivi, Apple yükleme/işleme ve Barış/Kübra test erişimi henüz tamamlanmadı.
+
+Son tam test PASS:219PASS/exit0,/tmp/cafe-build48-release.log. Kaynak commit a6fb5e6 GitHub Desktop push complete ile gönderildi.
+Release archive PASS: /Users/barisgur/Library/Developer/Xcode/Archives/2026-12-02/Cafeverse 2.12.2026, 22.40.xcarchive. Info.plist0.9.19/48; iPhone orientations yalnızcaPortrait, iPad4yön korunmuş; Web test paketiyle birebir aynı, SHA25600ee03ffe76d5b7bfc50f59b0c3b0a98f335f9e08149a75c50a85e011d74e9ca. Xcode App upload complete / Cafeverse0.9.19(48) uploaded doğrulandı. Apple işleme ve test erişimi takip ediliyor.
