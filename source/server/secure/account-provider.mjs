@@ -35,7 +35,7 @@ export class AccountProvider {
   if(verified.user?.id!==user.id||!verified.access_token)throw problem('Başka hesap silinemez.',403);
   return {accessToken:verified.access_token};
  }
- async revokeApple(token){const r=await this.fetch('https://appleid.apple.com/auth/revoke',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:bundleID,client_secret:this.appleSecret,token,token_type_hint:'refresh_token'}),signal:AbortSignal.timeout(10000)});if(!r.ok)throw problem('Apple yetkisi kaldırılamadı; silme güvenle yeniden denenecek.',503);}
+ async revokeApple(token){if(!this.appleSecret||typeof token!=='string'||!token||token.length>8192)throw problem('Apple yetki iptali hazır değil; hesabın korunuyor.',503);const r=await this.fetch('https://appleid.apple.com/auth/revoke',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:bundleID,client_secret:this.appleSecret,token,token_type_hint:'refresh_token'}),signal:AbortSignal.timeout(10000)});if(!r.ok)throw problem('Apple yetkisi kaldırılamadı; silme güvenle yeniden denenecek.',503);}
  async signOut(token){try{await this.auth('logout?scope=global',{method:'POST',token});}catch(e){if(e.status!==401)throw e;}}
  async deleteUser(id){await this.auth('admin/users/'+id,{method:'DELETE',admin:true,body:{should_soft_delete:false}});}
 }

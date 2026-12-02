@@ -1,10 +1,10 @@
-# Sabit kapanış listesi — Build54 / 3 Aralık 2026
+# Sabit kapanış listesi — Build55 / 3 Aralık 2026
 
 Görsel üretimi bu kapsamın dışında. Bu liste önceki maddelerin yerine geçer; cihaz/sunum işleri her sürümde yeni yazılım eksiği gibi yeniden açılmaz.
 
 | ID | İş | Durum / kanıt |
 |---|---|---|
-| SW1 | Masa/paket hazırlama, teslim, tek ödül, kurtarma; oturma/ürün katmanları | PASS npm test227. Build53 oturma ve servis paneli düzeltmesi korunur. |
+| SW1 | Masa/paket hazırlama, teslim, tek ödül, kurtarma; oturma/ürün katmanları | PASS npm test228. Build53 oturma ve servis paneli düzeltmesi korunur. |
 | SW2 | Yerel/bulut kayıt, hesap ayrımı, kesinti/yeniden açılış, çakışma kurtarma | PASS otomatik cloud-save/cloud-sync/secure-client/account testleri. Gerçek cihaz onayı D1 altında. |
 | SW3 | Satın alma doğrulaması, tek işlem kimliği, atomik coin, sahip hesap, pending/cancel/retry/refund | PASS otomatik apple-signature/store/secure-economy testleri. Gerçek Apple ödeme onayı D2 altında. |
 | SW4 | Coin gönderme ve hesap erişimi | PASS gift/account regresyonları. Önce/sonra50coin sunucu testi önceki kanıtla doğrulanmıştı; yeni canlı transfer yapılmadı. Alıcı telefon D1 altında. |
@@ -20,3 +20,5 @@ Görsel üretimi bu kapsamın dışında. Bu liste önceki maddelerin yerine ge�
 Güvenlik danışmanı: stage8sunucu tablosu policiesizRLS ile client erişimine kapalı; cloud SELECT user_id=auth.uid()+active-account. Legacy public.cafe_cloud_push anon'a kapalı, authenticated'a kasıtlı açık veauth.uid() kapsamlı SECURITY DEFINER; advisor uyarısı bu eski yola ait, yeni erişim verilmedi. Leaked password protection kapalı uyarısı mevcut; ücret/kimlik ayarları değiştirilmedi. Bunlar otomatik olarak giderildi diye raporlanmaz.
 
 Dağıtım54 tamamlandı: arşiv/Web kimliği QA_REPORT_BUILD54.md içinde. Barış maili doğrulandı, Kubra Test54 Testing ve otomatik bildirim doğrulandı. Bu dağıtım PROD1/D1-D3 için gerçek test yapılmış olduğu anlamına gelmez.
+
+Build55: PROD1 için offlineclientsecretkurulumaracı/testi ve eksiksecretno-networkguard eklendi. GuardEdgev33uygulandı; gerçekanahtarolmadığıiçinPROD1açık. D2kullanıcıisteğiylebeklemede. D3yazılımsimülasyonu21tariflekapsamlandı; fizikselcihazkanıtıayrı. AyrıntıQA_REPORT_BUILD55.md.
