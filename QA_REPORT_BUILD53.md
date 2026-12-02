@@ -19,3 +19,6 @@ PASS mevcut kalabalık sahne/hidden scheduler performans regresyonları npm test
 İki fiziksel cihaz bulut kayıt ve alıcı telefonda coin görünümü; gerçek Sandbox satın alma/iptal/pending/iade; fiziksel iPhone performansı ve20dk ekonomi. Araçlarda fiziksel cihaz kontrolü olmadığı için BLOCKED. Yeni sanat/poz/ikon ve temiz arka plan bekleyenleri tamamlandı sayılmaz. Bu build canlı veriyle test yapmaz.
 
 Son CSS düzeltmesinden önce alınan ilk53 arşivi yüklenmedi. Son test edilen Web ile eşleşen ikinci53 arşivi dağıtılacak.
+
+## Dağıtım
+Son arşiv: /Users/barisgur/Library/Developer/Xcode/Archives/2026-12-03/Cafeverse 3.12.2026, 01.21.xcarchive. CFBundleVersion53, marketing0.9.19 ve test edilmiş Web ile birebir eşleşme doğrulandı. SHA256 6cfbe7da62d294810544876cda9c27363fc79b153a9c4e979232466a56cae5fa. Xcode App upload complete / 0.9.19 (53) uploaded. Kaynak commit0ecd39f push complete. Apple işleme Complete. Kubra Test grubunda Build 0.9.19 (53) Testing doğrulandı; Automatically notify testers checked ile gönderildi. Mevcut testçiler korundu. Barış TestFlight maili Gmail’de doğrulandı: 3 Aralık01:26:57 İstanbul, id1a238de383225f9f. Kübra otomatik bildirim tetiklendi; kendi posta kutusu teslimi erişim olmadığından doğrulanmadı.
