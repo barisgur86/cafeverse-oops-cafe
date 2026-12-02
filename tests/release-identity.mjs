@@ -15,3 +15,9 @@ assert.equal(context.CafeRelease.build, builds[0]);
 assert.equal(context.CafeRelease.label, JSON.parse(read("package.json")).cafeverseReleaseLabel || "Cafeverse " + version);
 assert.ok(bundled.includes('class="release-version"'), 'menu must include release identity');
 console.log('PASS release identity: package, Debug/Release and generated menu metadata agree; no save migration or balance changes.');
+
+const phoneOrientations=[...project.matchAll(/INFOPLIST_KEY_UISupportedInterfaceOrientations = ([^;]+);/g)].map(m=>m[1]);
+assert.deepEqual(phoneOrientations,['UIInterfaceOrientationPortrait','UIInterfaceOrientationPortrait'],'iPhone Debug and Release stay portrait');
+const nativeInfo=read('iOS/App/Info.plist');
+assert.match(nativeInfo,/<key>UISupportedInterfaceOrientations~ipad<\/key>\s*<array>[\s\S]*?<string>UIInterfaceOrientationLandscapeLeft<\/string>[\s\S]*?<string>UIInterfaceOrientationLandscapeRight<\/string>[\s\S]*?<string>UIInterfaceOrientationPortrait<\/string>/);
+console.log('PASS orientation policy: iPhone portrait-only in both configurations, iPad orientation list preserved.');

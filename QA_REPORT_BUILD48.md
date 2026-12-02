@@ -1,0 +1,20 @@
+# 0.9.19 Build48 — Coin formu ve iPhone dikey görünüm
+
+2 Aralık2026. Build47 üzerine hazırlanır; oyuncu kayıtları, ekonomi, satın alınmış/gönderilebilir bakiye kuralları ve mevcut görseller korunur.
+
+## Düzeltmeler
+- Coin gönderme formunda ortak paged-catalog overflow:hidden!important kuralı kaydırmayı engelliyordu. Players ekranındaki form için tek dikey scroll alanı geri getirildi. Klavye/focus sonrası kendi kafe kodu ve alıcı başlığına geri ulaşılabilir.
+- Kafe kodu değişince eski hata mesajı ve eski alıcı temizlenir. Doğrulanmamış alıcıyla gönderme etkinleşmez. Kendi kafe koduna transfer engeli korunur.
+- iPhone Debug/Release yalnızca UIInterfaceOrientationPortrait. iPad'e ait mevcut4yön listesi korunur. Kullanıcının yatay görünümden vazgeçme kararı uygulanır.
+
+## Doğrulama
+- Coin formu düzeltmesi sonrası npm test218PASS/exit0,/tmp/cafe-build48-final.log.
+- Yeni birim regresyonu: kendi kodu ağ isteği olmadan reddedilir; kod düzeltilince eski hata/alıcı silinir; gönderme kapalı ve iki bakiye aynı kalır.
+- Gerçek Chromium390×844 ve320×568 TR/EN: kendi kodunun üstten kesilmemesi, miktar focus'una kayma ve üste dönüş, alıcı başlığının görünür olması, alıcısız düğmenin kapalı olması, kayıt değişmemesi PASS. tools/gift-layout-local.mjs yalnızca atıl yerel fixture; gerçek hesap/transfer yok.
+- Native Swift ses ve hesap URL/recovery routing kontrolleri PASS (/tmp/cafe48-audio.log,/tmp/cafe48-auth.log).
+- Dikey iPhone/iPad yapılandırma testi PASS; son tam test tekrarı /tmp/cafe-build48-release.log içinde takip ediliyor.
+
+## Sınırlar ve kalanlar
+Fiziksel iPhone/ikinci cihaz yok; gerçek Apple giriş, mail doğrulama/şifre sıfırlama, iki cihaz bulut senkronu, Sandbox satın alma/pending/iptal/iade ve gerçek iki hesap coin gönderme/ziyaret/takas testleri BLOCKED. Otomatik testler bunların yerine geçmez. Canlı hesap ve veri değişmedi. Yeni görseller teslim edilmedi. PR connector403 ve web GitHub giriş engeli nedeniyle oluşturulmadı; main merge edilmedi. Bu işleri tamamlanmış olarak raporlamıyoruz.
+
+Release48 arşivi, Apple yükleme/işleme ve Barış/Kübra test erişimi henüz tamamlanmadı.

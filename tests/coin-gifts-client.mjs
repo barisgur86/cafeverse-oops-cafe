@@ -11,3 +11,14 @@ ctx.CafeFeatures.coinGifts=true;ctx.CafeI18n.language='en';ctx.render();assert.m
 console.log('PASS coin gift client: explicit recipient/amount confirmation, frozen review fields, double click once, lost committed response recovered from own history, disabled feature hidden, English labels.');
 // An uncertain transfer survives process restart with the original key; switching accounts cannot inherit it.
 const durable=new Map(),pendingId=crypto.randomUUID();ctx.localStorage={getItem:k=>durable.get(k)||null,setItem:(k,v)=>durable.set(k,v),removeItem:k=>durable.delete(k)};durable.set('cafeverse.pending-gift:AAAAAAAAAA',JSON.stringify({id:pendingId,code:'BBBBBBBBBB',amount:100,name:'Friend'}));ctx.state={cafeCode:'AAAAAAAAAA',coins:5473,giftableCoins:382};vm.runInContext('coinGiftAccount=null;giftAccount();renderPlayers()',ctx);assert.equal(vm.runInContext('coinGiftAttempt',ctx),pendingId);assert.match(root.html,/5,473/);assert.match(root.html,/382/);assert.equal(vm.runInContext('coinGiftDraft.amount',ctx),'100');ctx.state.cafeCode='CCCCCCCCCC';vm.runInContext('giftAccount()',ctx);assert.equal(vm.runInContext('coinGiftAttempt',ctx),null);assert.ok(durable.has('cafeverse.pending-gift:AAAAAAAAAA'));ctx.state.cafeCode='AAAAAAAAAA';vm.runInContext('giftAccount()',ctx);assert.equal(vm.runInContext('coinGiftAttempt',ctx),pendingId);ledger=[{id:pendingId,direction:'outgoing',amount:100}];const postsBefore=posts;await send();assert.equal(posts,postsBefore);assert.equal(durable.has('cafeverse.pending-gift:AAAAAAAAAA'),false);console.log('PASS gift restart/account isolation: original UUID restored, both balances shown, committed transfer recovered without another POST.');
+
+// Self-transfer is rejected without a network request; correcting the code clears
+// the old error and recipient, without mutating either wallet.
+ctx.state={cafeCode:'AAAAAAAAAA',coins:5473,giftableCoins:382};ctx.CafeI18n.language='tr';
+vm.runInContext("giftAccount();coinGiftBusy=false;coinGiftDraft={code:'AAAAAAAAAA',amount:'100'};coinGiftTarget=null;renderPlayers()",ctx);
+const beforeSelfPosts=posts;await vm.runInContext('findCoinGiftCafe()',ctx);
+assert.equal(posts,beforeSelfPosts);assert.match(root.html,/Kendine coin gönderemezsin/);
+elements.get('gift-code').oninput({target:{value:'BBBBBBBBBB'}});
+assert.equal(vm.runInContext('coinGiftNotice',ctx),'');assert.equal(elements.get('gift-status').textContent,'');
+assert.equal(vm.runInContext('coinGiftTarget',ctx),null);assert.equal(elements.get('gift-send').disabled,true);assert.equal(ctx.state.coins,5473);assert.equal(ctx.state.giftableCoins,382);
+console.log('PASS gift correction: self code blocked locally, corrected input clears stale error/recipient, send remains disabled and wallet unchanged.');
