@@ -17,4 +17,4 @@ Mevcut görseller ve kayıtlar korunarak Build49 üzerine geliştirilmiştir. iP
 ## Dürüst sınırlar
 Yeni bitmap, temiz zemin, yeni yön/poz/ikon seti verilmedi; bunlara bağlı sanat/perspektif iyileştirmeleri tamamlandı sayılmıyor. İki fiziksel cihazla bulut kayıt, gerçek Sandbox satın alma/pending/iptal/iade ve fiziksel iPhone kalabalık kafe/20dk ekonomi ölçümü yapılmadı. Mevcut50coin aktarımı ayrı önce/sonra testinde doğrulanmıştır; alıcı telefon görünümü henüz doğrulanmadı. PR erişim engeli sürer.
 
-Release50 arşivi/yüklemesi henüz tamamlanmadı. Barış veKübra Test dağıtımı işleme sonrası doğrulanacak.
+Release50: Xcode Release/Any iOS Device derlemesi Sign Cafeverse.app aşamasında macOS özel anahtar iznini bekliyor. Arşiv/yükleme tamamlandı sayılmadı; Build50 TestFlight erişimi ve bildirimleri BLOCKED. İmzalanacak Web/index.html test edilen iOS/App/Web/index.html ile byte-identical; SHA256 c5bab1e4f9ba2d7c96d8561810f72ae0ef182ff974385e1bdf2426c8d6fb8de3. Kaynak commit ebcd2a6 GitHub’a push edildi; çalışma ağacı temiz. Anahtar izni kullanıcıdan istendi, yanıt bekleniyor.
