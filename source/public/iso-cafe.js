@@ -116,13 +116,12 @@
  let footerObserver=null;
  function watchFooter(){
   footerObserver?.disconnect();footerObserver=null;
-  const panel=root.querySelector('.iso-order');
-  const measure=()=>{const height=panel?.getBoundingClientRect?.().height;if(height)root.style.setProperty?.('--sim-footer-height',Math.ceil(height)+'px');const sceneHeight=root.querySelector('.iso-world')?.getBoundingClientRect?.().height;if(sceneHeight)root.style.setProperty?.('--sim-camera-height',Math.floor(sceneHeight)+'px')};
+  const panel=root.querySelector('.iso-order'),world=root.querySelector('.iso-world');
+  // CSS can load after the first paint. Center only when the enlarged camera
+  // has real overflow, then preserve the player's pan across all repaints.
+  const center=()=>{if(world?.dataset&&!world.dataset.cameraReady&&world.scrollWidth>world.clientWidth){world.scrollLeft=(world.scrollWidth-world.clientWidth)/2;world.dataset.cameraReady='true';}};
+  const measure=()=>{const height=panel?.getBoundingClientRect?.().height;if(height)root.style.setProperty?.('--sim-footer-height',Math.ceil(height)+'px');const sceneHeight=world?.getBoundingClientRect?.().height;if(sceneHeight)root.style.setProperty?.('--sim-camera-height',Math.floor(sceneHeight)+'px');center()};
   measure();
-  const world=root.querySelector('.iso-world');
-  // Only center a newly mounted world. Repainting a wallet or an order must
-  // preserve the player's pan position.
-  if(world?.dataset&&!world.dataset.cameraReady){world.scrollLeft=Math.max(0,(world.scrollWidth-world.clientWidth)/2);world.dataset.cameraReady='true';}
   if(panel&&globalThis.ResizeObserver){footerObserver=new ResizeObserver(measure);footerObserver.observe(panel);if(world)footerObserver.observe(world)}
  }
  let serviceError='';

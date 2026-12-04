@@ -10,3 +10,6 @@ Otomatik testler ve Release arşiv kimliği aşağıda tamamlandıkça kaydedili
 
 ## Dağıtım
 Build57 hazırlığı başladı. TestFlight yükleme, Apple işleme ve test grupları ayrı doğrulanacak. Önceki Apple oturumu kapalıydı; kullanıcı girişinin yenilenmesi istendi. Mail gönderildiği henüz doğrulanmadı.
+
+PASS npm test: 230 PASS, exit0, /tmp/cafe-build57-final.log. Son merkezleme düzeltmesi lateCSS overflow sonrası bir kez merkezler ve sonraki pan konumunu korur. Gerçek tarayıcı PHONE_LAYOUT_PASS: 390x763 (ilk kamera ölçümü), 320x568 (son paket); TR/EN tüm temel ekranlar. Son kamera 390px viewport / 686px sahne / 386px yükseklik / scrollLeft148, merkez doğrulandı.
+Release arşivi: /Users/barisgur/Library/Developer/Xcode/Archives/2026-12-04/Cafeverse 4.12.2026, 23.10.xcarchive. 0.9.19 (57), Web test edilen paketle birebir SHA256 6b75f4d487969d2a03c6e95c494bb84297be4559557372c2dc14ad8d3cc9a7f8. Önceki 23.03 arşivi kullanılmadı; son düzeltmeli 23.10 arşivi dağıtıma seçildi. CLI archive sandbox Swift plug-in engeli (exit65) ardından normal Xcode Release arşivi başarılı.

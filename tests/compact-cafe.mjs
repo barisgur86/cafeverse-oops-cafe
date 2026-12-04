@@ -10,3 +10,6 @@ console.log('PASS wallet hierarchy: balance, level and authoritative XP occupy d
 // Enlarged camera is visual-only and never resets an existing pan on repaint.
 const world=d.querySelector('.iso-world');world.scrollLeft=57;h.ctx.state.coins++;h.ctx.render();assert.equal(d.querySelector('.iso-world'),world);assert.equal(world.scrollLeft,57);
 console.log('PASS enlarged cafe camera preserves horizontal pan across wallet repaint.');
+// Late CSS overflow must center once, while the next update keeps a manual pan.
+delete world.dataset.cameraReady;Object.defineProperty(world,'clientWidth',{value:390,configurable:true});Object.defineProperty(world,'scrollWidth',{value:686,configurable:true});d.querySelector('[data-act="order-toggle"]').onclick();assert.equal(world.scrollLeft,148);world.scrollLeft=60;h.ctx.state.coins++;h.ctx.render();assert.equal(world.scrollLeft,60);
+console.log('PASS enlarged camera centers after late CSS overflow, once only.');
