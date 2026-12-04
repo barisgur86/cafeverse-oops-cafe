@@ -13,3 +13,8 @@ console.log('PASS enlarged cafe camera preserves horizontal pan across wallet re
 // Late CSS overflow must center once, while the next update keeps a manual pan.
 delete world.dataset.cameraReady;Object.defineProperty(world,'clientWidth',{value:390,configurable:true});Object.defineProperty(world,'scrollWidth',{value:686,configurable:true});d.querySelector('[data-act="order-toggle"]').onclick();assert.equal(world.scrollLeft,148);world.scrollLeft=60;h.ctx.state.coins++;h.ctx.render();assert.equal(world.scrollLeft,60);
 console.log('PASS enlarged camera centers after late CSS overflow, once only.');
+// Restoring an account with one table cannot resurrect device tickets for tables2/3.
+const savedCoins=h.ctx.state.coins,orders=Object.fromEntries([1,2,3].map(n=>['reset-'+n,{id:'reset-'+n,mode:'table',table:n,status:'seated',guestCount:2,items:[{recipe:0},{recipe:0}]}]));const resetBoard={tickets:Object.values(orders).map(o=>({...o,registered:true})),departures:[],pendingDeliveries:{}};
+h.ctx.CafeService.reconcile(resetBoard,{progression:{upgrades:[]},serviceOrders:orders});assert.deepEqual(resetBoard.tickets.map(t=>t.table),[1]);
+h.ctx.CafeService.reconcile(resetBoard,{progression:{upgrades:[]},serviceOrders:{'reset-1':{...orders['reset-1'],status:'left'}}});assert.equal(resetBoard.tickets.length,0);assert.equal(h.ctx.state.coins,savedCoins);
+console.log('PASS reset reconciliation: removed tables cannot return from local or canonical stale tickets, closed orders disappear, balance unchanged.');

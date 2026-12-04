@@ -119,8 +119,9 @@
   const panel=root.querySelector('.iso-order'),world=root.querySelector('.iso-world');
   // CSS can load after the first paint. Center only when the enlarged camera
   // has real overflow, then preserve the player's pan across all repaints.
-  const center=()=>{if(world?.dataset&&!world.dataset.cameraReady&&world.scrollWidth>world.clientWidth){world.scrollLeft=(world.scrollWidth-world.clientWidth)/2;world.dataset.cameraReady='true';}};
+  const center=()=>{if(world?.dataset&&(!world.dataset.cameraReady||!world.dataset.cameraTouched&&world.scrollLeft===0)&&world.scrollWidth>world.clientWidth){world.scrollLeft=(world.scrollWidth-world.clientWidth)/2;world.dataset.cameraReady='true';}};
   const measure=()=>{const height=panel?.getBoundingClientRect?.().height;if(height)root.style.setProperty?.('--sim-footer-height',Math.ceil(height)+'px');const sceneHeight=world?.getBoundingClientRect?.().height;if(sceneHeight)root.style.setProperty?.('--sim-camera-height',Math.floor(sceneHeight)+'px');center()};
+  if(world?.dataset){world.onpointerdown=world.onwheel=()=>{world.dataset.cameraTouched='true'};}
   measure();
   if(panel&&globalThis.ResizeObserver){footerObserver=new ResizeObserver(measure);footerObserver.observe(panel);if(world)footerObserver.observe(world)}
  }
