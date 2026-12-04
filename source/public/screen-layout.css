@@ -56,3 +56,10 @@ body.screen-app>.cafe-master-mute{top:16px;right:12px;width:44px;height:44px;fon
 @media(min-width:700px){body.screen-app>header{max-width:1100px;width:100%;margin-inline:auto}.screen-app>header .stats{max-width:340px;justify-self:end;width:100%}}
 @media(max-height:520px) and (orientation:landscape){#living-cafe .iso-hud{height:62px}#living-cafe .iso-world,#living-cafe.expanded-cafe .iso-world{top:78px}#living-cafe .iso-objectives{top:8px}}
 @media(max-width:700px) and (max-height:520px) and (orientation:landscape){#living-cafe .iso-objectives{top:78px}}
+
+/* Phone camera: enlarge the existing world, leaving the fixed controls outside
+   its scroll area. Horizontal panning keeps every table and the door reachable. */
+@media (max-width:700px) and (orientation:portrait){
+ #living-cafe .iso-world,#living-cafe.expanded-cafe .iso-world{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#ffd87888 transparent}
+ #living-cafe .iso-world>svg{width:max(100%,calc(var(--sim-camera-height,0px) * 1.777777778));max-width:none;height:100%;display:block;flex:none}
+}

@@ -6,3 +6,7 @@ console.log('PASS compact café: one wallet/shop entry, four bottom actions, acc
 h.ctx.state.progression={...h.ctx.state.progression,level:10,xp:6545};h.ctx.state.coins=14106;h.ctx.render();
 const wallet=d.querySelector('.iso-wallet');assert.equal(wallet.querySelectorAll('b').length,1);assert.ok(wallet.querySelector('.iso-wallet-level').textContent.includes('10'));assert.ok(wallet.querySelector('.iso-wallet-xp').textContent.includes('6'));assert.ok(wallet.querySelector('.iso-wallet-xp').textContent.includes('545'));assert.equal(wallet.querySelector('.iso-wallet-level').textContent.includes('XP'),false);assert.equal(h.ctx.state.coins,14106);
 console.log('PASS wallet hierarchy: balance, level and authoritative XP occupy distinct elements and updates do not mutate coins.');
+
+// Enlarged camera is visual-only and never resets an existing pan on repaint.
+const world=d.querySelector('.iso-world');world.scrollLeft=57;h.ctx.state.coins++;h.ctx.render();assert.equal(d.querySelector('.iso-world'),world);assert.equal(world.scrollLeft,57);
+console.log('PASS enlarged cafe camera preserves horizontal pan across wallet repaint.');
